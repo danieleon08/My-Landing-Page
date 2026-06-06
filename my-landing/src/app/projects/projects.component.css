@@ -158,16 +158,24 @@
   color: #fff;
   font-size: 1.3rem;
   /* Adjusted for smaller card */
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 5px;
   text-align: left;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   width: 100%;
-  word-wrap: break-word;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .project-card .overlay p {
   color: #ddd;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  font-size: 0.7rem;
 }
 
 .project-card:hover .overlay {
