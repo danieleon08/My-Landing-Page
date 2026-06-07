@@ -109,6 +109,24 @@ export class ProjectsComponent implements AfterViewInit {
       features: ['Github Pages', 'SpringBoot', 'Gitpod', 'HTML', 'CSS', 'JS', 'Azure', 'github'],
       repoUrl: 'https://github.com/IngenieriaZ/WINBICI',
       demoUrl: '#'
+    },
+     {
+      image: '/assets/images/marckpluss_web.png',
+      title: 'Inmobiliaria MarckPluss - Sitio Web',
+      short: 'Sitio web a medida para una inmobiliaria',
+      description: 'Sistema web a medida desarrollado para la inmobiliaria MarckPluss, actualmente desplegado y en uso por la empresa. Incluye una landing page moderna y elegante que comunica la identidad de la marca, sus canales de contacto y el catálogo de inmuebles en venta y alquiler. Cada inmueble puede consultarse en detalle y ofrece redirección automática al WhatsApp corporativo para agilizar la atención. El sitio integra además un chatbot que responde a las preguntas frecuentes de la empresa. El catálogo se consume en tiempo real desde la API Domus, donde el encargado administra todos los inmuebles con sus respectivos atributos. El proyecto se construyó con Angular en el frontend y FastAPI en el backend, bajo una arquitectura orientada a servicios con patrón de microservicios para gestionar la comunicación entre ambas capas, cumpliendo con estándares profesionales de seguridad y desarrollo.',
+      features: ['Angular', 'FastApi', 'TypeScript', 'OpenAI', 'Domus', 'HTML', 'CSS', 'Vercel', 'VPS', 'Notion', 'Github'],
+      repoUrl: 'https://github.com/PockSite/yeimi-marckpluss-inmobiliaria-web-front',
+      demoUrl: 'https://www.marckplussinmobiliaria.com'
+    },
+     {
+      image: '/assets/images/psicologa_natalia.png',
+      title: 'Consultorio de Psicología - Sitio Web',
+      short: 'Sitio web a medida para un consultorio de psicología',
+      description: 'Sistema web a medida desarrollado para el consultorio de la psicóloga clínica Natalia Guecha, actualmente desplegado y en uso. Cuenta con una landing page llamativa y personalizada según la identidad que la profesional buscaba reflejar, presentando información sobre la psicóloga, sus canales de contacto, testimonios de pacientes, productos digitales y las consultorías que ofrece. Cada servicio incluye redirección automática al WhatsApp de la profesional para resolver dudas y concretar la venta. El proyecto se construyó con Angular en el frontend y FastAPI en el backend, bajo una arquitectura orientada a servicios con patrón de microservicios para gestionar la comunicación entre ambas capas, cumpliendo con estándares profesionales de seguridad y desarrollo.',
+      features: ['Angular', 'FastApi', 'TypeScript', 'OpenAI', 'HTML', 'CSS', 'Vercel', 'VPS', 'Notion', 'Github'],
+      repoUrl: 'https://github.com/PockSite/natalia-psicologa-web-front',
+      demoUrl: 'https://www.psicologaclinicanataliaguecha.com'
     }
   ];
 
