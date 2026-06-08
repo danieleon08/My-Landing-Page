@@ -32,7 +32,7 @@ export class TechComponent implements AfterViewInit {
         { name: 'Java', icon: 'fab fa-java', color: '#007396' },
         { name: 'C', icon: 'fas fa-copyright', color: '#A8B9CC' },
         { name: 'C++', icon: 'fas fa-code', color: '#00599C' },
-        { name: 'Prolog', icon: 'fas fa-project-diagram', color: '#E61B23' }
+        { name: 'Prolog', icon: 'fas fa-diagram-project', color: '#E61B23' }
       ]
     },
     {
@@ -47,7 +47,7 @@ export class TechComponent implements AfterViewInit {
     {
       name: 'Mobile Development',
       technologies: [
-        { name: 'Kotlin', icon: 'fas fa-mobile-alt', color: '#7F52FF' },
+        { name: 'Kotlin', icon: 'fas fa-mobile', color: '#7F52FF' },
         { name: 'Flutter', icon: 'fas fa-feather', color: '#02569B' },
         { name: 'Dart', icon: 'fas fa-code', color: '#0175C2' },
         { name: 'Android Studio', icon: 'fab fa-android', color: '#3DDC84' }
@@ -83,7 +83,7 @@ export class TechComponent implements AfterViewInit {
         { name: 'IntelliJ IDEA', icon: 'fas fa-lightbulb', color: '#000000' },
         { name: 'NetBeans', icon: 'fas fa-leaf', color: '#1B6AC6' },
         { name: 'Visual Paradigm', icon: 'fas fa-sitemap', color: '#E30022' },
-        { name: 'Bizagi', icon: 'fas fa-project-diagram', color: '#00AEEF' },
+        { name: 'Bizagi', icon: 'fas fa-diagram-project', color: '#00AEEF' },
         { name: 'GNS3', icon: 'fas fa-network-wired', color: '#FF6F00' }
       ]
     }
