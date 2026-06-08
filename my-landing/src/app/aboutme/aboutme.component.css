@@ -181,6 +181,10 @@
     gap: 30px;
     padding: 60px 30px;
   }
+
+  .about-text {
+    text-align: justify;
+  }
 }
 
 /* Mobile */
@@ -190,6 +194,10 @@
     flex-direction: column;
     gap: 20px;
     padding: 40px 20px;
+  }
+
+  .about-text {
+    text-align: justify;
   }
 
   .about-right {
