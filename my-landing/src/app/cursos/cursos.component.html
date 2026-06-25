@@ -18,7 +18,9 @@
     <div class="carousel-track" #track (transitionend)="onTransitionEnd()"
       [style.transform]="'translateX(' + currentTranslate + 'px)'">
 
-      <div class="card" *ngFor="let course of slides">
+      <div class="card" *ngFor="let course of slides" (click)="openCourse(course)"
+        (keydown.enter)="openCourse(course)" (keydown.space)="openCourse(course)"
+        tabindex="0" role="button" [attr.aria-label]="'Ver detalle del curso ' + course.title">
         <div class="top-section">
           <div class="border"></div>
           <div class="icons">
@@ -63,4 +65,8 @@
       <div class="arrow-bottom"></div>
     </div>
   </button>
+
+  <!-- 🪟 Ventana de detalle del curso -->
+  <app-detail-course *ngIf="selectedCourse" [course]="selectedCourse" (close)="closeCourse()">
+  </app-detail-course>
 </div>

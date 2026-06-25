@@ -1,5 +1,14 @@
 import { Component, OnInit, OnDestroy, HostListener, ViewChild, ElementRef, AfterViewInit, Renderer2 } from '@angular/core';
 
+export interface Course {
+  image: string;
+  title: string;
+  description: string;
+  modalidad: string;
+  caracteristicas: string[];
+  certificado: string;
+}
+
 @Component({
   selector: 'app-cursos',
   templateUrl: './cursos.component.html',
@@ -7,19 +16,100 @@ import { Component, OnInit, OnDestroy, HostListener, ViewChild, ElementRef, Afte
 })
 export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
   // 🌟 Cursos (carrusel)
-  courses = [
-    { image: 'https://www.isotools.us/wp-content/uploads/2024/06/Software-para-sistemas-de-gestion-de-calidad-que-caracteristicas-y-funcionalidades-debe-reunir.jpg', title: 'Calidad del Software - Sena', description: 'Curso en el Sena sobre la calidad del Software y las diferentes normas ISO', modalidad: 'Online' },
-    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAMBwFp4blXgNy24gKGab6WDL8IiVktJNvgQ&s', title: 'Nube de AWS', description: 'Curso ofrecido por AWS para saber manejar su nube y poder elegir correctamente entre todos los servicios que ofrece', modalidad: 'Online' },
-    { image: 'https://www.javeriana.edu.co/recursosdb/704339/6116923/Mesa%20de%20trabajo%2099%20copia%203.png/52cb4ae7-0b89-8087-1af3-e8ce7ed92796', title: 'Javeriana Territorio Emprendedor', description: 'Participé en el programa "Javeriana Territorio Emprendedor".', modalidad: 'Presencial' },
-    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Pw9vZvgrTOe4Z3OLIwdOjQqXmM5bgKz1Hw&s', title: 'Prompting Responsable - Microsoft', description: 'Curso de prompting responsable en IA, desarrollado por Microsoft y Founderz.', modalidad: 'Online' },
-    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFmSHVHNeO1x6dCPXq5d1Fb_33f9UXdbaonw&s', title: 'Ingles B1 - American School Way', description: 'Hice un curso en American School Way donde alcance un nivel B1 en Ingles', modalidad: 'Presencial' },
-    { image: 'https://www.ucatalunya.edu.co/img/blog/la-transformacion-digital.jpg', title: 'Transformación Digital - MIT', description: 'Curso de Transformación Digital para empresas, MIT Professional Education.', modalidad: 'Online' },
-    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNCObqnzWneBa0iTZsC5rsLKuI9YbZPUBUKw&s', title: 'Integración de IA en Sitios Web', description: 'Integración de herramientas de IA en Sitios Web, como lo son chatbots, IA para análisis de datos y IA para análisis de imágenes', modalidad: 'Online' },
-    { image: 'https://keepcoding.io/wp-content/uploads/2022/04/image-2.png', title: 'Arquitectura y diseño de Software - UPM', description: 'Curso centrado en el diseño y modelado de soluciones software de calidad. Abarca la definición de arquitecturas, componentes, módulos e interfaces, aplicando patrones arquitectónicos y metodologías de ingeniería del software para satisfacer requisitos funcionales y atributos de calidad. Desarrolla habilidades para analizar problemas, tomar decisiones de diseño con criterios de eficiencia y modularidad, y trabajar colaborativamente en proyectos de desarrollo complejos.', modalidad: 'Presencial'},
-    { image: 'https://media.licdn.com/dms/image/v2/D4E12AQHA4djYqBQMig/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1698380306062?e=2147483647&v=beta&t=mkPRioBKn8aU0GPw4BZh7hPNq_2GYG3Fh9XWI0gj4MI', title: 'Mineria de datos - UPM', description: 'Curso enfocado en la extracción de conocimiento útil a partir de grandes volúmenes de datos. Abarca los principales tipos de problemas de análisis de datos y las técnicas para resolverlos, con énfasis en laboratorios prácticos. Desarrolla pensamiento crítico y la capacidad de integrar soluciones de TI para apoyar la toma de decisiones en organizaciones.', modalidad: 'Presencial'},
-    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5G-IervjnY4P1dsxguvWhGY1BX3rFM4XiBA&s', title: 'Sistemas y servicios de Navegación GPS - UPM', description: 'Curso orientado al desarrollo de aplicaciones basadas en GPS y geoinformática. Cubre desde el manejo de receptores GPS reales hasta el desarrollo de software para lectura y tratamiento de datos de navegación, su representación en cartografía digital y la creación de mashups geolocalizados. Incluye prácticas con dispositivos reales para adquirir experiencia aplicada en servicios y aplicaciones georeferenciadas.', modalidad: 'Presencial'},
-    { image: 'https://media.informabtl.com/wp-content/uploads/2019/08/21cc5699-bigstock-158217593-e1492617639613.jpg', title: 'Curso desarrollo web con IA integrada - Udemy', description: 'Formación intensiva en desarrollo web moderno y aplicaciones inteligentes. Dominé la construcción frontend (HTML5, CSS3, JS) y backend (Node.js, Express), integrándolos con las APIs de OpenAI y DeepSeek. Aprendí a gestionar ingeniería de prompts, control de tokens y arquitectura de Asistentes/Threads, desarrollando proyectos reales como chatbots de negocios, traductores a medida y generadores multimedia (texto, imagen y audio) listos para producción.', modalidad: 'Online' }
+  courses: Course[] = [
+    { image: 'https://www.isotools.us/wp-content/uploads/2024/06/Software-para-sistemas-de-gestion-de-calidad-que-caracteristicas-y-funcionalidades-debe-reunir.jpg', title: 'Calidad del Software - Sena', description: 'Curso en el Sena sobre la calidad del Software y las diferentes normas ISO', modalidad: 'Online',
+      caracteristicas: [
+        'Fundamentos de aseguramiento y control de calidad del software',
+        'Normas ISO aplicadas a la calidad de productos y procesos',
+        'Métricas e indicadores para evaluar la calidad',
+        'Pruebas, verificación y validación del software'
+      ],
+      certificado: 'https://www.isotools.us/wp-content/uploads/2024/06/Software-para-sistemas-de-gestion-de-calidad-que-caracteristicas-y-funcionalidades-debe-reunir.jpg' },
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAMBwFp4blXgNy24gKGab6WDL8IiVktJNvgQ&s', title: 'Nube de AWS', description: 'Curso ofrecido por AWS para saber manejar su nube y poder elegir correctamente entre todos los servicios que ofrece', modalidad: 'Online',
+      caracteristicas: [
+        'Servicios principales de cómputo, almacenamiento y redes',
+        'Criterios para elegir el servicio adecuado a cada caso',
+        'Modelos de costos y buenas prácticas de la nube',
+        'Seguridad y disponibilidad en arquitecturas AWS'
+      ],
+      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAMBwFp4blXgNy24gKGab6WDL8IiVktJNvgQ&s' },
+    { image: 'https://www.javeriana.edu.co/recursosdb/704339/6116923/Mesa%20de%20trabajo%2099%20copia%203.png/52cb4ae7-0b89-8087-1af3-e8ce7ed92796', title: 'Javeriana Territorio Emprendedor', description: 'Participé en el programa "Javeriana Territorio Emprendedor".', modalidad: 'Presencial',
+      caracteristicas: [
+        'Validación de ideas y modelos de negocio',
+        'Acompañamiento y mentoría emprendedora',
+        'Desarrollo de habilidades de pitch y presentación',
+        'Trabajo colaborativo en proyectos reales'
+      ],
+      certificado: 'https://www.javeriana.edu.co/recursosdb/704339/6116923/Mesa%20de%20trabajo%2099%20copia%203.png/52cb4ae7-0b89-8087-1af3-e8ce7ed92796' },
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Pw9vZvgrTOe4Z3OLIwdOjQqXmM5bgKz1Hw&s', title: 'Prompting Responsable - Microsoft', description: 'Curso de prompting responsable en IA, desarrollado por Microsoft y Founderz.', modalidad: 'Online',
+      caracteristicas: [
+        'Principios de uso responsable de la IA generativa',
+        'Diseño de prompts efectivos y éticos',
+        'Mitigación de sesgos y riesgos en los resultados',
+        'Buenas prácticas avaladas por Microsoft y Founderz'
+      ],
+      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Pw9vZvgrTOe4Z3OLIwdOjQqXmM5bgKz1Hw&s' },
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFmSHVHNeO1x6dCPXq5d1Fb_33f9UXdbaonw&s', title: 'Ingles B1 - American School Way', description: 'Hice un curso en American School Way donde alcance un nivel B1 en Ingles', modalidad: 'Presencial',
+      caracteristicas: [
+        'Nivel B1 según el Marco Común Europeo (MCER)',
+        'Comprensión oral y escrita en contextos cotidianos',
+        'Conversación fluida sobre temas conocidos',
+        'Gramática y vocabulario de nivel intermedio'
+      ],
+      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFmSHVHNeO1x6dCPXq5d1Fb_33f9UXdbaonw&s' },
+    { image: 'https://www.ucatalunya.edu.co/img/blog/la-transformacion-digital.jpg', title: 'Transformación Digital - MIT', description: 'Curso de Transformación Digital para empresas, MIT Professional Education.', modalidad: 'Online',
+      caracteristicas: [
+        'Estrategias de transformación digital empresarial',
+        'Impacto de las tecnologías emergentes en los negocios',
+        'Gestión del cambio y cultura organizacional',
+        'Casos de estudio de MIT Professional Education'
+      ],
+      certificado: 'https://www.ucatalunya.edu.co/img/blog/la-transformacion-digital.jpg' },
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNCObqnzWneBa0iTZsC5rsLKuI9YbZPUBUKw&s', title: 'Integración de IA en Sitios Web', description: 'Integración de herramientas de IA en Sitios Web, como lo son chatbots, IA para análisis de datos y IA para análisis de imágenes', modalidad: 'Online',
+      caracteristicas: [
+        'Integración de chatbots inteligentes en sitios web',
+        'IA aplicada al análisis de datos',
+        'IA para el análisis y reconocimiento de imágenes',
+        'Conexión de servicios de IA mediante APIs'
+      ],
+      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNCObqnzWneBa0iTZsC5rsLKuI9YbZPUBUKw&s' },
+    { image: 'https://keepcoding.io/wp-content/uploads/2022/04/image-2.png', title: 'Arquitectura y diseño de Software - UPM', description: 'Curso centrado en el diseño y modelado de soluciones software de calidad. Abarca la definición de arquitecturas, componentes, módulos e interfaces, aplicando patrones arquitectónicos y metodologías de ingeniería del software para satisfacer requisitos funcionales y atributos de calidad. Desarrolla habilidades para analizar problemas, tomar decisiones de diseño con criterios de eficiencia y modularidad, y trabajar colaborativamente en proyectos de desarrollo complejos.', modalidad: 'Presencial',
+      caracteristicas: [
+        'Definición de arquitecturas, componentes e interfaces',
+        'Aplicación de patrones arquitectónicos',
+        'Criterios de eficiencia, modularidad y calidad',
+        'Modelado de soluciones software complejas'
+      ],
+      certificado: 'https://keepcoding.io/wp-content/uploads/2022/04/image-2.png' },
+    { image: 'https://media.licdn.com/dms/image/v2/D4E12AQHA4djYqBQMig/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1698380306062?e=2147483647&v=beta&t=mkPRioBKn8aU0GPw4BZh7hPNq_2GYG3Fh9XWI0gj4MI', title: 'Mineria de datos - UPM', description: 'Curso enfocado en la extracción de conocimiento útil a partir de grandes volúmenes de datos. Abarca los principales tipos de problemas de análisis de datos y las técnicas para resolverlos, con énfasis en laboratorios prácticos. Desarrolla pensamiento crítico y la capacidad de integrar soluciones de TI para apoyar la toma de decisiones en organizaciones.', modalidad: 'Presencial',
+      caracteristicas: [
+        'Extracción de conocimiento desde grandes volúmenes de datos',
+        'Principales tipos de problemas de análisis de datos',
+        'Técnicas prácticas en laboratorios aplicados',
+        'Apoyo a la toma de decisiones en organizaciones'
+      ],
+      certificado: 'https://media.licdn.com/dms/image/v2/D4E12AQHA4djYqBQMig/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1698380306062?e=2147483647&v=beta&t=mkPRioBKn8aU0GPw4BZh7hPNq_2GYG3Fh9XWI0gj4MI' },
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5G-IervjnY4P1dsxguvWhGY1BX3rFM4XiBA&s', title: 'Sistemas y servicios de Navegación GPS - UPM', description: 'Curso orientado al desarrollo de aplicaciones basadas en GPS y geoinformática. Cubre desde el manejo de receptores GPS reales hasta el desarrollo de software para lectura y tratamiento de datos de navegación, su representación en cartografía digital y la creación de mashups geolocalizados. Incluye prácticas con dispositivos reales para adquirir experiencia aplicada en servicios y aplicaciones georeferenciadas.', modalidad: 'Presencial',
+      caracteristicas: [
+        'Manejo de receptores GPS reales',
+        'Lectura y tratamiento de datos de navegación',
+        'Representación en cartografía digital',
+        'Creación de mashups geolocalizados'
+      ],
+      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5G-IervjnY4P1dsxguvWhGY1BX3rFM4XiBA&s' },
+    { image: 'https://media.informabtl.com/wp-content/uploads/2019/08/21cc5699-bigstock-158217593-e1492617639613.jpg', title: 'Curso desarrollo web con IA integrada - Udemy', description: 'Formación intensiva en desarrollo web moderno y aplicaciones inteligentes. Dominé la construcción frontend (HTML5, CSS3, JS) y backend (Node.js, Express), integrándolos con las APIs de OpenAI y DeepSeek. Aprendí a gestionar ingeniería de prompts, control de tokens y arquitectura de Asistentes/Threads, desarrollando proyectos reales como chatbots de negocios, traductores a medida y generadores multimedia (texto, imagen y audio) listos para producción.', modalidad: 'Online',
+      caracteristicas: [
+        'Frontend con HTML5, CSS3 y JavaScript',
+        'Backend con Node.js y Express',
+        'Integración con las APIs de OpenAI y DeepSeek',
+        'Ingeniería de prompts, control de tokens y Asistentes/Threads',
+        'Proyectos reales: chatbots, traductores y generadores multimedia'
+      ],
+      certificado: 'https://media.informabtl.com/wp-content/uploads/2019/08/21cc5699-bigstock-158217593-e1492617639613.jpg' }
   ];
+
+  // 🪟 Estado de la ventana de detalle del curso
+  selectedCourse: Course | null = null;
 
   currentIndex = 0;
   visibleCards = 3; // 🌟 número de tarjetas visibles (depende del ancho de pantalla)
@@ -36,6 +126,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
   private dragDeltaX = 0;
   private startTranslatePx = 0;
   private autoplayWasRunning = false;
+  private wasDragged = false; // evita abrir la ventana tras un swipe
   supportsPointer = typeof window !== 'undefined' && 'PointerEvent' in window;
   private rafId: number | null = null;
   private pendingTranslate = 0;
@@ -83,6 +174,26 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
     this.isTransitioning = true;
     this.currentIndex--;
     this.updateTranslate(true);
+  }
+
+  // 🪟 Abrir / cerrar la ventana de detalle del curso
+  openCourse(course: Course): void {
+    // Evita abrir la ventana si el usuario estaba arrastrando el carrusel
+    if (this.isDragging || this.wasDragged) return;
+    this.selectedCourse = course;
+    // Pausar autoplay mientras la ventana está abierta
+    if (this.carouselIntervalId) {
+      clearInterval(this.carouselIntervalId);
+      this.carouselIntervalId = null;
+    }
+  }
+
+  closeCourse(): void {
+    this.selectedCourse = null;
+    // Reanudar autoplay al cerrar la ventana
+    if (!this.carouselIntervalId) {
+      this.carouselIntervalId = setInterval(() => this.nextSlide(), 4000);
+    }
   }
 
   // 📱 Swipe en móviles
@@ -154,6 +265,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
   private startDrag(clientX: number) {
     if (!this.carouselRef) return;
     this.isDragging = true;
+    this.wasDragged = false;
     this.touchStartX = clientX;
     this.dragStartX = clientX;
     // use the current translate as starting point (keeps consistent with currentTransform)
@@ -171,6 +283,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
   private moveDrag(clientX: number, event?: Event) {
     if (!this.isDragging) return;
     this.dragDeltaX = clientX - this.dragStartX;
+    if (Math.abs(this.dragDeltaX) > 8) this.wasDragged = true;
     // rely on CSS `touch-action` to avoid vertical scroll; don't call preventDefault here
     // because many browsers make touch listeners passive which causes preventDefault to fail
     const translate = this.startTranslatePx + this.dragDeltaX;
@@ -217,6 +330,10 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
     this.touchStartX = 0;
     this.touchEndX = 0;
     this.dragDeltaX = 0;
+    // mantener wasDragged hasta después del posible click sintético, luego limpiar
+    if (this.wasDragged) {
+      setTimeout(() => this.wasDragged = false, 0);
+    }
 
     // resume autoplay if it was running
     if (this.autoplayWasRunning) {

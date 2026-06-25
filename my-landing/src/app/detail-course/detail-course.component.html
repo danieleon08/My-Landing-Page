@@ -1,0 +1,54 @@
+<!-- 🪟 Ventana de detalle del curso (overlay sobre todo, fondo borroso) -->
+<div class="dc-overlay" (click)="onBackdropClick($event)" role="dialog" aria-modal="true"
+  [attr.aria-label]="'Detalle del curso ' + course.title">
+
+  <div class="dc-panel" role="document">
+
+    <!-- Botón cerrar -->
+    <button class="dc-close" type="button" (click)="onClose()" aria-label="Cerrar ventana">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <!-- Columna izquierda: el certificado enmarcado -->
+    <div class="dc-cert">
+      <span class="dc-seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path d="M12 2l2.4 1.8 3-.1 1 2.8 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-1 2.8-3-.1L12 22l-2.4-1.8-3 .1-1-2.8L3.2 15.7l.9-2.9-.9-2.9 2.4-1.8 1-2.8 3 .1L12 2z"
+            fill="currentColor" opacity="0.18" />
+          <path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <div class="dc-cert-frame">
+        <img [src]="course.certificado" [alt]="'Certificado del curso ' + course.title" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Columna derecha: contenido -->
+    <div class="dc-body">
+      <p class="dc-eyebrow">Credencial verificada · {{ course.modalidad }}</p>
+      <h2 class="dc-title">{{ course.title }}</h2>
+
+      <p class="dc-description">{{ course.description }}</p>
+
+      <div class="dc-features">
+        <h3 class="dc-features-title">Lo que incluye</h3>
+        <ul class="dc-list">
+          <li *ngFor="let item of course.caracteristicas">{{ item }}</li>
+        </ul>
+      </div>
+
+      <a class="dc-download" [href]="course.certificado" target="_blank" rel="noopener"
+        [attr.download]="course.title + ' - Certificado'">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M12 3v10m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Descargar certificado
+      </a>
+    </div>
+
+  </div>
+</div>

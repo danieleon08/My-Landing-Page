@@ -20,6 +20,7 @@ import { ExperiencesComponent } from './experiences/experiences.component';
 import { TechComponent } from './tech/tech.component';
 import { ContactComponent } from './contact/contact.component';
 import { ChatbotComponent } from './chatbot/chatbot.component';
+import { DetailCourseComponent } from './detail-course/detail-course.component';
 
 
 @NgModule({
@@ -37,6 +38,7 @@ import { ChatbotComponent } from './chatbot/chatbot.component';
     TechComponent,
     ContactComponent,
     ChatbotComponent,
+    DetailCourseComponent,
   ],
   imports: [
     BrowserModule,

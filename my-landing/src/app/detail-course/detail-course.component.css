@@ -1,0 +1,391 @@
+/* ============================= */
+/* VENTANA DE DETALLE DEL CURSO  */
+/* ============================= */
+
+/* --- Fondo borroso que cubre todo --- */
+.dc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(var(--color-main-rgb), 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: dc-fade 0.35s ease forwards;
+}
+
+/* --- Panel principal (la tarjeta) --- */
+.dc-panel {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: min(960px, 100%);
+  height: 88vh;
+  max-height: 88vh;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    linear-gradient(155deg, var(--color-main2) 0%, var(--color-main) 95%);
+  border: 1px solid rgba(var(--color-title-rgb), 0.18);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(var(--color-title-rgb), 0.05);
+  animation: dc-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --- Botón cerrar --- */
+.dc-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-text2);
+  background: rgba(var(--color-main-rgb), 0.45);
+  border: 1px solid rgba(var(--color-title-rgb), 0.2);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.dc-close:hover {
+  background: var(--color-second);
+  color: var(--color-text2);
+  transform: rotate(90deg);
+}
+
+.dc-close:focus-visible {
+  outline: 2px solid var(--color-second);
+  outline-offset: 2px;
+}
+
+/* --- Columna del certificado --- */
+.dc-cert {
+  position: relative;
+  flex: 1.05 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0; /* permite que la columna se ajuste a la altura del panel */
+  overflow-y: auto;
+  padding: 32px;
+  background:
+    radial-gradient(120% 80% at 30% 0%, rgba(var(--color-title-rgb), 0.12) 0%, transparent 60%),
+    linear-gradient(160deg, rgba(var(--color-title-rgb), 0.06), rgba(0, 0, 0, 0.25));
+}
+
+/* Sello / medalla — el elemento firma */
+.dc-seal {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-second);
+  background: var(--color-main);
+  border: 1px solid rgba(var(--color-second-rgb), 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  animation: dc-pop 0.5s 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.dc-cert-frame {
+  position: relative;
+  width: 100%;
+  max-height: 70vh;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-text2);
+  border: 1px solid rgba(var(--color-border-rgb, 198, 172, 143), 0.6);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 2px rgba(var(--color-second-rgb), 0.25);
+  transform: rotate(-1.4deg);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: dc-tilt-in 0.6s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dc-cert-frame:hover {
+  transform: rotate(0deg) scale(1.015);
+}
+
+.dc-cert-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: calc(70vh - 24px);
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* --- Columna de contenido --- */
+.dc-body {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0; /* habilita el scroll interno dentro del flex */
+  padding: 40px 40px 36px;
+  overflow-y: auto;
+}
+
+/* Scrollbar discreta y acorde a la paleta */
+.dc-body,
+.dc-cert {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--color-second-rgb), 0.5) transparent;
+}
+
+.dc-body::-webkit-scrollbar,
+.dc-cert::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dc-body::-webkit-scrollbar-thumb,
+.dc-cert::-webkit-scrollbar-thumb {
+  background: rgba(var(--color-second-rgb), 0.45);
+  border-radius: 999px;
+}
+
+.dc-body::-webkit-scrollbar-thumb:hover,
+.dc-cert::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--color-second-rgb), 0.7);
+}
+
+.dc-body::-webkit-scrollbar-track,
+.dc-cert::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dc-eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-second);
+  animation: dc-slide 0.5s 0.12s ease both;
+}
+
+.dc-title {
+  margin: 0 0 18px;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--color-title);
+  animation: dc-slide 0.5s 0.18s ease both;
+}
+
+.dc-description {
+  margin: 0 0 26px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--color-text2);
+  text-align: justify;
+  animation: dc-slide 0.5s 0.24s ease both;
+}
+
+.dc-features {
+  animation: dc-slide 0.5s 0.3s ease both;
+}
+
+.dc-features-title {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-border);
+}
+
+.dc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dc-list li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--color-text2);
+}
+
+/* Viñeta personalizada (check dentro de un círculo) */
+.dc-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(var(--color-second-rgb), 0.15);
+  border: 1px solid rgba(var(--color-second-rgb), 0.55);
+}
+
+.dc-list li::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  width: 4px;
+  height: 8px;
+  border-right: 2px solid var(--color-second);
+  border-bottom: 2px solid var(--color-second);
+  transform: rotate(45deg);
+}
+
+/* --- Botón descargar certificado --- */
+.dc-download {
+  margin-top: 32px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--color-text2);
+  background: var(--color-second);
+  box-shadow: 0 10px 26px rgba(var(--color-second-rgb), 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  animation: dc-slide 0.5s 0.36s ease both;
+}
+
+.dc-download svg {
+  transition: transform 0.25s ease;
+}
+
+.dc-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(var(--color-second-rgb), 0.5);
+}
+
+.dc-download:hover svg {
+  transform: translateY(2px);
+}
+
+.dc-download:focus-visible {
+  outline: 2px solid var(--color-title);
+  outline-offset: 3px;
+}
+
+/* ============================= */
+/* ANIMACIONES                   */
+/* ============================= */
+@keyframes dc-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dc-rise {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dc-slide {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dc-tilt-in {
+  from { opacity: 0; transform: rotate(-8deg) scale(0.9); }
+  to { opacity: 1; transform: rotate(-1.4deg) scale(1); }
+}
+
+@keyframes dc-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ============================= */
+/* RESPONSIVE                    */
+/* ============================= */
+@media (max-width: 860px) {
+  .dc-panel {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+    width: min(520px, 100%);
+  }
+
+  .dc-cert {
+    flex: 0 0 auto;
+    overflow-y: visible;
+    padding: 26px 26px 10px;
+  }
+
+  .dc-cert-frame {
+    max-height: 42vh;
+  }
+
+  .dc-cert-frame img {
+    max-height: calc(42vh - 24px);
+  }
+
+  .dc-body {
+    flex: 0 0 auto;
+    padding: 26px 26px 32px;
+    overflow-y: visible;
+  }
+
+  .dc-title {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .dc-overlay {
+    padding: 14px;
+  }
+
+  .dc-body {
+    padding: 22px 20px 26px;
+  }
+
+  .dc-download {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .dc-overlay,
+  .dc-panel,
+  .dc-seal,
+  .dc-cert-frame,
+  .dc-eyebrow,
+  .dc-title,
+  .dc-description,
+  .dc-features,
+  .dc-download {
+    animation: none;
+  }
+
+  .dc-cert-frame {
+    transform: rotate(-1.4deg);
+  }
+}
