@@ -11,10 +11,19 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
+  background: rgba(var(--color-main-rgb), 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  opacity: 0;
+  transition: opacity 0.35s ease, background 0.45s ease,
+    backdrop-filter 0.45s ease, -webkit-backdrop-filter 0.45s ease;
+}
+
+.dc-overlay.dc-open {
+  opacity: 1;
   background: rgba(var(--color-main-rgb), 0.55);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  animation: dc-fade 0.35s ease forwards;
 }
 
 /* --- Panel principal (la tarjeta) --- */
@@ -33,7 +42,18 @@
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.55),
     0 0 0 1px rgba(var(--color-title-rgb), 0.05);
-  animation: dc-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center center;
+  opacity: 0;
+  /* arranca encogido sobre la tarjeta (transform en línea) y se expande hacia el centro */
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+  will-change: transform, opacity;
+}
+
+.dc-panel.dc-open {
+  opacity: 1;
+  transform: none;
 }
 
 /* --- Botón cerrar --- */
@@ -293,16 +313,6 @@
 /* ============================= */
 /* ANIMACIONES                   */
 /* ============================= */
-@keyframes dc-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes dc-rise {
-  from { opacity: 0; transform: translateY(28px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes dc-slide {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -383,6 +393,7 @@
   .dc-features,
   .dc-download {
     animation: none;
+    transition: none;
   }
 
   .dc-cert-frame {

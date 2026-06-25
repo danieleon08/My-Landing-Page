@@ -72,7 +72,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'IA para el análisis y reconocimiento de imágenes',
         'Conexión de servicios de IA mediante APIs'
       ],
-      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNCObqnzWneBa0iTZsC5rsLKuI9YbZPUBUKw&s' },
+      certificado: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-459785f9-49c3-4ed4-b246-7d629747a801.pdf' },
     { image: 'https://keepcoding.io/wp-content/uploads/2022/04/image-2.png', title: 'Arquitectura y diseño de Software - UPM', description: 'Curso centrado en el diseño y modelado de soluciones software de calidad. Abarca la definición de arquitecturas, componentes, módulos e interfaces, aplicando patrones arquitectónicos y metodologías de ingeniería del software para satisfacer requisitos funcionales y atributos de calidad. Desarrolla habilidades para analizar problemas, tomar decisiones de diseño con criterios de eficiencia y modularidad, y trabajar colaborativamente en proyectos de desarrollo complejos.', modalidad: 'Presencial',
       caracteristicas: [
         'Definición de arquitecturas, componentes e interfaces',
@@ -110,6 +110,9 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
 
   // 🪟 Estado de la ventana de detalle del curso
   selectedCourse: Course | null = null;
+  // Punto de origen (centro de la tarjeta pulsada) para la transición de apertura
+  originX = 0;
+  originY = 0;
 
   currentIndex = 0;
   visibleCards = 3; // 🌟 número de tarjetas visibles (depende del ancho de pantalla)
@@ -177,9 +180,19 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   // 🪟 Abrir / cerrar la ventana de detalle del curso
-  openCourse(course: Course): void {
+  openCourse(course: Course, event?: Event): void {
     // Evita abrir la ventana si el usuario estaba arrastrando el carrusel
     if (this.isDragging || this.wasDragged) return;
+    // Captura el centro de la tarjeta pulsada para que el detalle "salga" de ella
+    const card = event?.currentTarget as HTMLElement | undefined;
+    if (card) {
+      const rect = card.getBoundingClientRect();
+      this.originX = rect.left + rect.width / 2;
+      this.originY = rect.top + rect.height / 2;
+    } else {
+      this.originX = window.innerWidth / 2;
+      this.originY = window.innerHeight / 2;
+    }
     this.selectedCourse = course;
     // Pausar autoplay mientras la ventana está abierta
     if (this.carouselIntervalId) {

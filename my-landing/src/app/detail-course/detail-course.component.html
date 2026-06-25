@@ -1,8 +1,9 @@
 <!-- 🪟 Ventana de detalle del curso (overlay sobre todo, fondo borroso) -->
-<div class="dc-overlay" (click)="onBackdropClick($event)" role="dialog" aria-modal="true"
-  [attr.aria-label]="'Detalle del curso ' + course.title">
+<div class="dc-overlay" [class.dc-open]="isOpen" (click)="onBackdropClick($event)" role="dialog"
+  aria-modal="true" [attr.aria-label]="'Detalle del curso ' + course.title">
 
-  <div class="dc-panel" role="document">
+  <div class="dc-panel" role="document" [class.dc-open]="isOpen"
+    [style.transform]="isOpen ? null : startTransform">
 
     <!-- Botón cerrar -->
     <button class="dc-close" type="button" (click)="onClose()" aria-label="Cerrar ventana">
