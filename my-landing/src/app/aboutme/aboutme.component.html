@@ -1,3 +1,7 @@
+<!-- Sidebar lateral: aparece desde la izquierda al llegar a esta sección y
+     se esconde al salir (efecto dinámico, solo escritorio) -->
+<app-header *ngIf="sidebarVisible" class="slide-in"></app-header>
+
 <div #aboutContainer class="about-container" id="sobre-mi">
   <!-- IZQUIERDA: Texto -->
   <div #aboutLeft class="about-left">

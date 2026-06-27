@@ -2,8 +2,8 @@
   <!-- Header superior -->
   <app-header-top *ngIf="showTopHeader" [class.fade-out]="!showTopHeader"></app-header-top>
 
-  <!-- Sidebar (Desktop/Tablet con scroll) -->
-  <app-header *ngIf="!showTopHeader && !isMobile" [class.slide-in]="!showTopHeader"></app-header>
+  <!-- El sidebar lateral de escritorio (efecto slide-in) ahora se gestiona
+       dentro del componente Aboutme. -->
 
   <!-- 📱 Pestaña lateral en móviles -->
   <div *ngIf="isMobile" class="sidebar-tab" (click)="toggleSidebar()">☰</div>

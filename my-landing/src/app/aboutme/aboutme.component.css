@@ -1,3 +1,14 @@
+/* Sidebar lateral embebido: lo anclamos a la esquina superior izquierda del
+   viewport para que el .sidebar interno (position: fixed) tenga la misma
+   referencia que tenía cuando vivía en app.component, sin importar dónde
+   quede este componente en el documento. */
+app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
 /* Layout principal */
 .about-container {
   display: grid;

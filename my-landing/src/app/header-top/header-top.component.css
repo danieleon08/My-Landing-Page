@@ -116,6 +116,20 @@
   }
 }
 
+/* En móvil solo se ven los iconos: comprimimos el padding y el espaciado
+   para que la navbar completa quepa en pantallas angostas y no se corte. */
+@media (max-width: 768px) {
+  .navbar-container {
+    gap: 1.5rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .nav-item {
+    padding: 0.5rem 0.7rem;
+    font-size: 1rem;
+  }
+}
+
 /* Lamp Effect */
 .lamp-effect {
   position: absolute;

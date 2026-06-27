@@ -1,4 +1,5 @@
 import { Component, ElementRef, OnInit, OnDestroy, AfterViewInit, ViewChild, Renderer2, HostListener } from '@angular/core';
+import { SidebarService } from '../sidebar.service';
 
 @Component({
   selector: 'app-aboutme',
@@ -7,6 +8,10 @@ import { Component, ElementRef, OnInit, OnDestroy, AfterViewInit, ViewChild, Ren
 })
 export class AboutmeComponent implements OnInit, AfterViewInit, OnDestroy {
   isVisible = false;
+  // Controla la aparición/ocultamiento del sidebar lateral (slide-in desde
+  // la izquierda) cuando se llega a este componente. Solo aplica en escritorio.
+  sidebarVisible = false;
+  isMobile: boolean = window.innerWidth <= 1024;
   observer!: IntersectionObserver;
   @ViewChild('achievementsViewport', { static: false }) achievementsViewport!: ElementRef;
   @ViewChild('achievementsTrack', { static: false }) achievementsTrack!: ElementRef;
@@ -37,7 +42,7 @@ export class AboutmeComponent implements OnInit, AfterViewInit, OnDestroy {
     return [...this.logros, ...this.logros];
   }
 
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
+  constructor(private el: ElementRef, private renderer: Renderer2, private sidebarService: SidebarService) {}
 
   ngOnInit() {
     // Activamos animación solo cuando la sección está visible
@@ -45,13 +50,25 @@ export class AboutmeComponent implements OnInit, AfterViewInit, OnDestroy {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           this.isVisible = true;   // activa animación
+          this.setSidebar(true);   // el sidebar lateral entra desde la izquierda
         } else {
           this.isVisible = false;  // pausa animación
+          this.setSidebar(false);  // y se vuelve a esconder al salir de la sección
         }
       });
     }, { threshold: 0.2 });
 
     this.observer.observe(this.el.nativeElement);
+  }
+
+  /**
+   * Muestra/oculta el sidebar lateral (solo escritorio) y notifica al layout
+   * para que el header superior haga fade y el contenido se empuje a la derecha.
+   */
+  private setSidebar(active: boolean) {
+    const shouldShow = active && !this.isMobile;
+    this.sidebarVisible = shouldShow;
+    this.sidebarService.setActive(shouldShow);
   }
 
   ngAfterViewInit() {
@@ -61,6 +78,11 @@ export class AboutmeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @HostListener('window:resize')
   onWindowResize() {
+    this.isMobile = window.innerWidth <= 1024;
+    // si pasamos a móvil, nos aseguramos de no dejar el sidebar de escritorio activo
+    if (this.isMobile && this.sidebarVisible) {
+      this.setSidebar(false);
+    }
     // debounce resize
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => this.adjustViewportHeight(), 120);
@@ -119,5 +141,7 @@ export class AboutmeComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.observer) {
       this.observer.disconnect();
     }
+    // evitamos dejar el layout empujado si se destruye el componente
+    this.setSidebar(false);
   }
 }

@@ -4,17 +4,18 @@
   top: 0;
   left: 0;
   width: var(--sidebar-desktop);
-  height: 500vh;
+  height: 100vh;
   background-color: var(--color-main);
   color: var(--color-text2);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding: 5px;
   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
   overflow-y: auto;
   scrollbar-width: none;
-  margin-top: 650px;
+  margin-top: 0;
 }
 
 .sidebar::-webkit-scrollbar {
@@ -117,23 +118,36 @@
   top: 0;
   left: 0;
   z-index: 200;
-  padding: 30px;
-  height: 1000px ;
-  margin-top: 100px;
+  padding: 24px 18px 32px;
+  box-sizing: border-box;
+  /* Centramos todo el contenido en columna */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Scroll SOLO en móvil: la altura se limita al alto de la pantalla y el
+     contenido que no quepa se puede recorrer con scroll vertical. */
+  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.mobile-header::-webkit-scrollbar {
+  display: none;
 }
 
 .profile-sectionmov {
   text-align: center;
-  margin-bottom: 25px;
-  margin-top: 100px;
+  margin-bottom: 22px;
+  margin-top: 70px;
 }
 
 .profile-picmov {
-  width: 110px;
-  height: 110px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   overflow: hidden;
-  margin: 0 auto 15px auto;
+  margin: 0 auto 12px auto;
   border: 3px solid var(--color-text2);
 }
 
@@ -146,29 +160,41 @@
 .contact-infomov {
   font-size: 13px;
   color: var(--color-text2);
-  margin-bottom: 22px;
-  margin-left: 25px;
+  margin: 0 0 22px 0;
+  width: 100%;
 }
 
 .contact-infomov p {
-  margin: 8px 0;
+  margin: 10px 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  /* el correo es largo: que se ajuste y no se corte */
+  word-break: break-word;
+  text-align: center;
 }
 
 .contact-infomov i {
   color: var(--color-title);
   font-size: 14px;
+  flex-shrink: 0;
 }
 
 .action-buttonsmov {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  width: 80%;
+  gap: 8px;
+  width: 100%;
   text-align: center;
-  margin-left: 25px;
+  margin: 0;
+}
+
+.action-buttonsmov .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 
@@ -213,19 +239,6 @@
   color: var(--color-text2);
   text-decoration: none;
   font-size: 1.1rem;
-}
-
-@media (min-width: 1440px) {
-  .sidebar {
-    margin-top: 1050px;
-  }
-}
-
-
-@media (min-width: 2560px) {
-  .sidebar {
-    margin-top: 2000px;
-  }
 }
 
 /* Tablets */
