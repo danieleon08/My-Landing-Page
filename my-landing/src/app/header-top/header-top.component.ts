@@ -28,6 +28,8 @@ export class HeaderTopComponent implements OnInit {
     this.isMobile = window.innerWidth < 768;
   }
 
+  private isAnimatingScroll = false;
+
   setActiveTab(name: string, event: Event) {
     event.preventDefault();
     this.activeTab = name;
@@ -35,21 +37,59 @@ export class HeaderTopComponent implements OnInit {
     if (item) {
       const id = item.url.replace('#', '');
       if (id === '') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.smoothScrollTo(0);
       } else {
         const element = document.getElementById(id);
         if (element) {
           const headerOffset = 100;
           const elementPosition = element.getBoundingClientRect().top;
           const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
+          this.smoothScrollTo(offsetPosition);
         }
       }
     }
+  }
+
+  /**
+   * Scroll animado propio: a diferencia del `behavior: "smooth"` nativo
+   * (que en distancias largas se siente como un salto), aquí controlamos
+   * la duración y la curva de easing para que se "recorra" el sitio.
+   */
+  private smoothScrollTo(targetPosition: number) {
+    const startPosition = window.pageYOffset;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const destination = Math.max(0, Math.min(targetPosition, maxScroll));
+    const distance = destination - startPosition;
+
+    if (Math.abs(distance) < 1) return;
+
+    // La duración escala con la distancia para mantener una velocidad
+    // constante y agradable, con límites para que nunca sea brusco ni eterno.
+    const duration = Math.min(1600, Math.max(700, Math.abs(distance) * 0.6));
+    let startTime: number | null = null;
+
+    this.isAnimatingScroll = true;
+
+    // easeInOutCubic: arranca suave, acelera en el medio y frena al llegar.
+    const easeInOutCubic = (t: number): number =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const step = (currentTime: number) => {
+      if (startTime === null) startTime = currentTime;
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeInOutCubic(progress);
+
+      window.scrollTo(0, startPosition + distance * eased);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        this.isAnimatingScroll = false;
+      }
+    };
+
+    requestAnimationFrame(step);
   }
 
   lastScrollTop = 0;
@@ -59,8 +99,11 @@ export class HeaderTopComponent implements OnInit {
   onWindowScroll() {
     const st = window.pageYOffset || document.documentElement.scrollTop;
 
-    // Determine scroll direction
-    if (st > this.lastScrollTop && st > 100) {
+    // Determine scroll direction (mantenemos la barra visible mientras
+    // dura la animación de navegación para que se vea el recorrido).
+    if (this.isAnimatingScroll) {
+      this.isHidden = false;
+    } else if (st > this.lastScrollTop && st > 100) {
       // Scrolling Down
       this.isHidden = true;
     } else {
