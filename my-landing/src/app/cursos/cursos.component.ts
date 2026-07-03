@@ -17,14 +17,14 @@ export interface Course {
 export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
   // 🌟 Cursos (carrusel)
   courses: Course[] = [
-    { image: 'https://www.isotools.us/wp-content/uploads/2024/06/Software-para-sistemas-de-gestion-de-calidad-que-caracteristicas-y-funcionalidades-debe-reunir.jpg', title: 'Calidad del Software - Sena', description: 'Curso en el Sena sobre la calidad del Software y las diferentes normas ISO', modalidad: 'Online',
+    { image: '/assets/images/curso-calidad-software.jpg', title: 'Calidad del Software - Sena', description: 'Curso en el Sena sobre la calidad del Software y las diferentes normas ISO', modalidad: 'Online',
       caracteristicas: [
         'Fundamentos de aseguramiento y control de calidad del software',
         'Normas ISO aplicadas a la calidad de productos y procesos',
         'Métricas e indicadores para evaluar la calidad',
         'Pruebas, verificación y validación del software'
       ],
-      certificado: 'https://www.isotools.us/wp-content/uploads/2024/06/Software-para-sistemas-de-gestion-de-calidad-que-caracteristicas-y-funcionalidades-debe-reunir.jpg' },
+      certificado: '/assets/images/certificado-calidad-software.png' },
     { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAMBwFp4blXgNy24gKGab6WDL8IiVktJNvgQ&s', title: 'Nube de AWS', description: 'Curso ofrecido por AWS para saber manejar su nube y poder elegir correctamente entre todos los servicios que ofrece', modalidad: 'Online',
       caracteristicas: [
         'Servicios principales de cómputo, almacenamiento y redes',
@@ -40,7 +40,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Desarrollo de habilidades de pitch y presentación',
         'Trabajo colaborativo en proyectos reales'
       ],
-      certificado: 'https://www.javeriana.edu.co/recursosdb/704339/6116923/Mesa%20de%20trabajo%2099%20copia%203.png/52cb4ae7-0b89-8087-1af3-e8ce7ed92796' },
+      certificado: '/assets/images/certificado-emprendimiento-javeriana.png' },
     { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Pw9vZvgrTOe4Z3OLIwdOjQqXmM5bgKz1Hw&s', title: 'Prompting Responsable - Microsoft', description: 'Curso de prompting responsable en IA, desarrollado por Microsoft y Founderz.', modalidad: 'Online',
       caracteristicas: [
         'Principios de uso responsable de la IA generativa',
@@ -48,7 +48,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Mitigación de sesgos y riesgos en los resultados',
         'Buenas prácticas avaladas por Microsoft y Founderz'
       ],
-      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Pw9vZvgrTOe4Z3OLIwdOjQqXmM5bgKz1Hw&s' },
+      certificado: '/assets/images/certificado-promting-responsable.png' },
     { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFmSHVHNeO1x6dCPXq5d1Fb_33f9UXdbaonw&s', title: 'Ingles B1 - American School Way', description: 'Hice un curso en American School Way donde alcance un nivel B1 en Ingles', modalidad: 'Presencial',
       caracteristicas: [
         'Nivel B1 según el Marco Común Europeo (MCER)',
@@ -57,22 +57,23 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Gramática y vocabulario de nivel intermedio'
       ],
       certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFmSHVHNeO1x6dCPXq5d1Fb_33f9UXdbaonw&s' },
-    { image: 'https://www.ucatalunya.edu.co/img/blog/la-transformacion-digital.jpg', title: 'Transformación Digital - MIT', description: 'Curso de Transformación Digital para empresas, MIT Professional Education.', modalidad: 'Online',
+    { image: '/assets/images/curso-transformacion-digital.jpeg', title: 'Transformación Digital - MIT', description: 'Curso de Transformación Digital para empresas, MIT Professional Education.', modalidad: 'Online',
       caracteristicas: [
         'Estrategias de transformación digital empresarial',
         'Impacto de las tecnologías emergentes en los negocios',
         'Gestión del cambio y cultura organizacional',
         'Casos de estudio de MIT Professional Education'
       ],
-      certificado: 'https://www.ucatalunya.edu.co/img/blog/la-transformacion-digital.jpg' },
-    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNCObqnzWneBa0iTZsC5rsLKuI9YbZPUBUKw&s', title: 'Integración de IA en Sitios Web', description: 'Integración de herramientas de IA en Sitios Web, como lo son chatbots, IA para análisis de datos y IA para análisis de imágenes', modalidad: 'Online',
+      certificado: '/assets/images/certificado-transformacion-digital.png' },
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNCObqnzWneBa0iTZsC5rsLKuI9YbZPUBUKw&s', title: 'Curso de Desarrollo con IA', description: 'En este curso consolidé mi transición de la simple improvisación con prompts a un flujo de trabajo estructurado y estratégico con IA. Aprendí a integrar y orquestar herramientas y sistemas multiagente para acelerar el desarrollo, delegando tareas complejas como el análisis de requisitos, la generación de código, la detección de errores y la optimización de calidad. Todo esto manteniendo siempre el control del proyecto mediante la definición precisa de contextos, reglas y límites para garantizar soluciones alineadas con los objetivos técnicos.', modalidad: 'Online',
       caracteristicas: [
-        'Integración de chatbots inteligentes en sitios web',
-        'IA aplicada al análisis de datos',
-        'IA para el análisis y reconocimiento de imágenes',
-        'Conexión de servicios de IA mediante APIs'
-      ],
-      certificado: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-459785f9-49c3-4ed4-b246-7d629747a801.pdf' },
+        'Estrategias de desarrollo con IA basadas en criterio, velocidad y control',
+        'Implementación y control de agentes de IA para la construcción y mejora de código',
+        'Orquestación de sistemas multiagente para el trabajo en equipo (análisis, desarrollo y QA)',
+        'Diseño de flujos de trabajo avanzados mediante ingeniería de contexto y reglas claras',
+        'Conceptos de guardarailes e ingenieria de Arneses para mejorar el contexto que se le da al agente'
+],
+      certificado: '/assets/images/certificado-ia-desarrollo.png' },
     { image: 'https://keepcoding.io/wp-content/uploads/2022/04/image-2.png', title: 'Arquitectura y diseño de Software - UPM', description: 'Curso centrado en el diseño y modelado de soluciones software de calidad. Abarca la definición de arquitecturas, componentes, módulos e interfaces, aplicando patrones arquitectónicos y metodologías de ingeniería del software para satisfacer requisitos funcionales y atributos de calidad. Desarrolla habilidades para analizar problemas, tomar decisiones de diseño con criterios de eficiencia y modularidad, y trabajar colaborativamente en proyectos de desarrollo complejos.', modalidad: 'Presencial',
       caracteristicas: [
         'Definición de arquitecturas, componentes e interfaces',
@@ -80,7 +81,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Criterios de eficiencia, modularidad y calidad',
         'Modelado de soluciones software complejas'
       ],
-      certificado: 'https://keepcoding.io/wp-content/uploads/2022/04/image-2.png' },
+      certificado: '/assets/images/certificado-upm-materias.png' },
     { image: 'https://media.licdn.com/dms/image/v2/D4E12AQHA4djYqBQMig/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1698380306062?e=2147483647&v=beta&t=mkPRioBKn8aU0GPw4BZh7hPNq_2GYG3Fh9XWI0gj4MI', title: 'Mineria de datos - UPM', description: 'Curso enfocado en la extracción de conocimiento útil a partir de grandes volúmenes de datos. Abarca los principales tipos de problemas de análisis de datos y las técnicas para resolverlos, con énfasis en laboratorios prácticos. Desarrolla pensamiento crítico y la capacidad de integrar soluciones de TI para apoyar la toma de decisiones en organizaciones.', modalidad: 'Presencial',
       caracteristicas: [
         'Extracción de conocimiento desde grandes volúmenes de datos',
@@ -88,7 +89,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Técnicas prácticas en laboratorios aplicados',
         'Apoyo a la toma de decisiones en organizaciones'
       ],
-      certificado: 'https://media.licdn.com/dms/image/v2/D4E12AQHA4djYqBQMig/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1698380306062?e=2147483647&v=beta&t=mkPRioBKn8aU0GPw4BZh7hPNq_2GYG3Fh9XWI0gj4MI' },
+      certificado: '/assets/images/certificado-upm-materias.png' },
     { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5G-IervjnY4P1dsxguvWhGY1BX3rFM4XiBA&s', title: 'Sistemas y servicios de Navegación GPS - UPM', description: 'Curso orientado al desarrollo de aplicaciones basadas en GPS y geoinformática. Cubre desde el manejo de receptores GPS reales hasta el desarrollo de software para lectura y tratamiento de datos de navegación, su representación en cartografía digital y la creación de mashups geolocalizados. Incluye prácticas con dispositivos reales para adquirir experiencia aplicada en servicios y aplicaciones georeferenciadas.', modalidad: 'Presencial',
       caracteristicas: [
         'Manejo de receptores GPS reales',
@@ -96,7 +97,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Representación en cartografía digital',
         'Creación de mashups geolocalizados'
       ],
-      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5G-IervjnY4P1dsxguvWhGY1BX3rFM4XiBA&s' },
+      certificado: '/assets/images/certificado-upm-materias.png' },
     { image: 'https://media.informabtl.com/wp-content/uploads/2019/08/21cc5699-bigstock-158217593-e1492617639613.jpg', title: 'Curso desarrollo web con IA integrada - Udemy', description: 'Formación intensiva en desarrollo web moderno y aplicaciones inteligentes. Dominé la construcción frontend (HTML5, CSS3, JS) y backend (Node.js, Express), integrándolos con las APIs de OpenAI y DeepSeek. Aprendí a gestionar ingeniería de prompts, control de tokens y arquitectura de Asistentes/Threads, desarrollando proyectos reales como chatbots de negocios, traductores a medida y generadores multimedia (texto, imagen y audio) listos para producción.', modalidad: 'Online',
       caracteristicas: [
         'Frontend con HTML5, CSS3 y JavaScript',
@@ -105,7 +106,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Ingeniería de prompts, control de tokens y Asistentes/Threads',
         'Proyectos reales: chatbots, traductores y generadores multimedia'
       ],
-      certificado: 'https://media.informabtl.com/wp-content/uploads/2019/08/21cc5699-bigstock-158217593-e1492617639613.jpg' }
+      certificado: '/assets/images/certificado-integracion-ia.png' }
   ];
 
   // 🪟 Estado de la ventana de detalle del curso
