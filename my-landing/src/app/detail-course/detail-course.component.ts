@@ -55,4 +55,38 @@ export class DetailCourseComponent implements OnInit, OnDestroy {
       this.onClose();
     }
   }
+
+  // Descarga el certificado como PDF (solo para los certificados locales .png).
+  // Los certificados remotos (placeholders) mantienen la descarga/apertura como imagen.
+  async downloadCertificate(event: Event): Promise<void> {
+    const src = this.course.certificado;
+    const isLocal = src.startsWith('/assets') || src.startsWith('assets');
+    if (!isLocal) return; // deja que el <a> descargue/abra la imagen como hasta ahora
+
+    event.preventDefault();
+
+    try {
+      // Cargar la imagen para conocer sus dimensiones reales
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+
+      // Import dinámico para no cargar jsPDF en el bundle inicial
+      const { jsPDF } = await import('jspdf');
+
+      const pdf = new jsPDF({
+        orientation: w >= h ? 'landscape' : 'portrait',
+        unit: 'px',
+        format: [w, h]
+      });
+      pdf.addImage(img, 'PNG', 0, 0, w, h);
+      pdf.save(`${this.course.title} - Certificado.pdf`);
+    } catch {
+      // Fallback: si algo falla, abrir la imagen original
+      window.open(src, '_blank');
+    }
+  }
 }

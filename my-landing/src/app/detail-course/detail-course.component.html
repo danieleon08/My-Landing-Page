@@ -42,7 +42,8 @@
       </div>
 
       <a class="dc-download" [href]="course.certificado" target="_blank" rel="noopener"
-        [attr.download]="course.title + ' - Certificado'">
+        [attr.download]="course.title + ' - Certificado'"
+        (click)="downloadCertificate($event)">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path d="M12 3v10m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" />
