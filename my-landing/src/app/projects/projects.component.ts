@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, OnInit, OnDestroy, ElementRef, NgZone, ViewChildren, QueryList } from '@angular/core';
 import { trigger, transition, style, animate, query, stagger, keyframes } from '@angular/animations';
 import { CommonModule } from '@angular/common';
 
@@ -33,10 +33,23 @@ import { CommonModule } from '@angular/common';
           animate('400ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
         ], { optional: true }),
       ])
+    ]),
+
+    // Entrada escalonada de las tarjetas al cambiar de página
+    trigger('pageTransition', [
+      transition(':increment, :decrement', [
+        query(':enter', [
+          style({ opacity: 0, transform: 'translateY(22px) scale(0.97)' }),
+          stagger(55, [
+            animate('420ms cubic-bezier(0.22, 1, 0.36, 1)',
+              style({ opacity: 1, transform: 'none' }))
+          ])
+        ], { optional: true })
+      ])
     ])
   ]
 })
-export class ProjectsComponent implements AfterViewInit {
+export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   projects = [
     {
       image: '/assets/images/gif_landing.gif',
@@ -132,10 +145,45 @@ export class ProjectsComponent implements AfterViewInit {
 
   selectedProject: any = this.projects[0];
 
-  constructor(private el: ElementRef) { }
+  // ---- Paginación ----
+  /** 6 proyectos por página en escritorio, 3 en celular. */
+  private static readonly PAGE_SIZE_DESKTOP = 6;
+  private static readonly PAGE_SIZE_MOBILE = 3;
+  private static readonly MOBILE_QUERY = '(max-width: 768px)';
+
+  pageSize = ProjectsComponent.PAGE_SIZE_DESKTOP;
+  currentPage = 0;
+  totalPages = 1;
+  pages: number[] = [];
+  pagedProjects: any[] = [];
+  rangeStart = 0;
+  rangeEnd = 0;
+
+  @ViewChildren('projectCard') private projectCards!: QueryList<ElementRef<HTMLElement>>;
+
+  private cardObserver?: IntersectionObserver;
+  private mobileQuery?: MediaQueryList;
+  private hasPaged = false;
+
+  private onMobileChange = (event: MediaQueryListEvent): void => {
+    this.zone.run(() => this.applyPageSize(event.matches));
+  };
+
+  constructor(private el: ElementRef, private zone: NgZone) { }
+
+  ngOnInit(): void {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      this.mobileQuery = window.matchMedia(ProjectsComponent.MOBILE_QUERY);
+      this.pageSize = this.mobileQuery.matches
+        ? ProjectsComponent.PAGE_SIZE_MOBILE
+        : ProjectsComponent.PAGE_SIZE_DESKTOP;
+      this.mobileQuery.addEventListener('change', this.onMobileChange);
+    }
+    this.updatePage();
+  }
 
   ngAfterViewInit(): void {
-    const observer = new IntersectionObserver(
+    this.cardObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -148,8 +196,74 @@ export class ProjectsComponent implements AfterViewInit {
       { threshold: 0.2 } // Se activa cuando al menos 20% de la sección entra en pantalla
     );
 
-    const sections = this.el.nativeElement.querySelectorAll('.project-card');
-    sections.forEach((section: Element) => observer.observe(section));
+    this.observeCards();
+    // Las tarjetas se recrean en cada cambio de página: hay que volver a observarlas.
+    this.projectCards.changes.subscribe(() => this.observeCards());
+  }
+
+  ngOnDestroy(): void {
+    this.cardObserver?.disconnect();
+    this.mobileQuery?.removeEventListener('change', this.onMobileChange);
+  }
+
+  goToPage(page: number): void {
+    if (page === this.currentPage || page < 0 || page > this.totalPages - 1) {
+      return;
+    }
+    this.hasPaged = true;
+    this.currentPage = page;
+    this.updatePage();
+  }
+
+  nextPage(): void {
+    this.goToPage(this.currentPage + 1);
+  }
+
+  prevPage(): void {
+    this.goToPage(this.currentPage - 1);
+  }
+
+  /** Formatea el contador a dos dígitos: 1 -> "01". */
+  pad(value: number): string {
+    return value < 10 ? '0' + value : String(value);
+  }
+
+  private applyPageSize(isMobile: boolean): void {
+    const nextSize = isMobile
+      ? ProjectsComponent.PAGE_SIZE_MOBILE
+      : ProjectsComponent.PAGE_SIZE_DESKTOP;
+    if (nextSize === this.pageSize) {
+      return;
+    }
+    // Conserva el primer proyecto visible al cambiar el tamaño de página.
+    const anchor = this.currentPage * this.pageSize;
+    this.pageSize = nextSize;
+    this.currentPage = Math.floor(anchor / nextSize);
+    this.updatePage();
+  }
+
+  private updatePage(): void {
+    this.totalPages = Math.max(1, Math.ceil(this.projects.length / this.pageSize));
+    this.currentPage = Math.min(Math.max(this.currentPage, 0), this.totalPages - 1);
+    this.pages = Array.from({ length: this.totalPages }, (_, i) => i);
+
+    const start = this.currentPage * this.pageSize;
+    this.pagedProjects = this.projects.slice(start, start + this.pageSize);
+    this.rangeStart = this.pagedProjects.length ? start + 1 : 0;
+    this.rangeEnd = start + this.pagedProjects.length;
+  }
+
+  private observeCards(): void {
+    if (!this.cardObserver) {
+      return;
+    }
+    this.projectCards.forEach(({ nativeElement }) => {
+      this.cardObserver!.observe(nativeElement);
+      // Tras paginar el usuario ya está mirando la sección: se muestran de inmediato.
+      if (this.hasPaged) {
+        nativeElement.classList.add('in-view');
+      }
+    });
   }
 
   selectProject(project: any): void {

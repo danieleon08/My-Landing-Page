@@ -214,12 +214,27 @@
 /* LISTA DE PROYECTOS            */
 /* ============================= */
 
-.projects-list {
+/* Columna que agrupa la grilla y su paginación */
+.projects-side {
   flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+
+.projects-list {
+  /* --card-h y --rows fijan el alto de la grilla para que el paginador
+     no salte cuando la última página trae menos proyectos. */
+  --card-h: 250px;
+  --rows: 3;
+  --grid-gap: 20px;
+
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--grid-gap);
   align-content: start;
+  min-height: calc(var(--rows) * var(--card-h) + (var(--rows) - 1) * var(--grid-gap));
 }
 
 .project-card {
@@ -227,7 +242,7 @@
   border-radius: 18px;
   overflow: hidden;
   cursor: pointer;
-  height: 250px;
+  height: var(--card-h);
   width: 100%;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   opacity: 0;
@@ -338,6 +353,161 @@
 }
 
 /* ============================= */
+/* PAGINACIÓN                    */
+/* ============================= */
+
+.projects-pager {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pager-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---- Flechas ---- */
+.pager-arrow {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--color-title-rgb), 0.3);
+  background: rgba(var(--color-title-rgb), 0.04);
+  color: var(--color-title);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    background 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.pager-arrow svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.pager-arrow:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--color-title);
+  background: rgba(var(--color-title-rgb), 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.pager-arrow.is-prev:hover:not(:disabled) svg {
+  transform: translateX(-3px);
+}
+
+.pager-arrow.is-next:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.pager-arrow:active:not(:disabled) {
+  transform: translateY(0) scale(0.94);
+}
+
+.pager-arrow:disabled {
+  opacity: 0.22;
+  cursor: default;
+}
+
+/* ---- Riel de páginas ---- */
+.pager-rail {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rail-segment {
+  flex: 1 1 0;
+  flex-grow: 1;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: flex-grow 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.rail-segment.is-active {
+  flex-grow: 2.6;
+  cursor: default;
+}
+
+.rail-fill {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(var(--color-title-rgb), 0.16);
+  transition: background 0.35s ease, transform 0.3s ease;
+}
+
+/* El relleno barre de izquierda a derecha al activarse */
+.rail-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--color-second), var(--color-title));
+  box-shadow: 0 0 14px rgba(var(--color-second-rgb), 0.45);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.rail-segment.is-active .rail-fill::after {
+  transform: scaleX(1);
+}
+
+.rail-segment:hover:not(.is-active) .rail-fill {
+  background: rgba(var(--color-title-rgb), 0.42);
+  transform: scaleY(1.7);
+}
+
+/* ---- Contador ---- */
+.pager-count {
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(var(--color-title-rgb), 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.pager-count strong {
+  color: var(--color-title);
+  font-weight: 700;
+}
+
+/* ---- Foco accesible ---- */
+.pager-arrow:focus-visible,
+.rail-segment:focus-visible {
+  outline: 2px solid var(--color-title);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.pager-arrow:focus-visible {
+  border-radius: 50%;
+}
+
+/* ============================= */
 /* ANIMACIONES                   */
 /* ============================= */
 
@@ -378,9 +548,14 @@
     width: 100%;
   }
 
+  .projects-side {
+    width: 100%;
+  }
+
   .projects-list {
     width: 100%;
     grid-template-columns: repeat(3, 1fr);
+    --rows: 2;
   }
 
   .detail-media img,
@@ -400,8 +575,11 @@
     margin-bottom: 35px;
   }
 
+  /* Celular: 3 proyectos por página (ver PAGE_SIZE_MOBILE) */
   .projects-list {
     grid-template-columns: repeat(2, 1fr);
+    --card-h: 210px;
+    --rows: 2;
   }
 
   .detail-content {
@@ -421,8 +599,17 @@
     height: 240px;
   }
 
-  .project-card {
-    height: 210px;
+  .pager-controls {
+    gap: 14px;
+  }
+
+  .pager-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pager-rail {
+    gap: 8px;
   }
 
   .project-links {
@@ -438,13 +625,34 @@
 @media (max-width: 480px) {
   .projects-list {
     grid-template-columns: 1fr;
-  }
-
-  .project-card {
-    height: 220px;
+    --card-h: 220px;
+    --rows: 3;
   }
 
   .detail-content h3 {
     font-size: 1.3rem;
+  }
+
+  .pager-count {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ============================= */
+/* MOVIMIENTO REDUCIDO           */
+/* ============================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-segment,
+  .rail-fill,
+  .rail-fill::after,
+  .pager-arrow,
+  .pager-arrow svg {
+    transition-duration: 0.01ms;
+  }
+
+  .pager-arrow:hover:not(:disabled) {
+    transform: none;
   }
 }

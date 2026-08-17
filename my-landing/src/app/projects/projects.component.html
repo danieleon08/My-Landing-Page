@@ -29,22 +29,53 @@
       </div>
     </div>
 
-    <!-- Lista de proyectos -->
-    <div class="projects-list">
-      <div class="project-card" *ngFor="let project of projects; let i = index" (click)="goToProjectSection(project)"
-        [class.active]="selectedProject === project" [style.animation-delay]="i * 0.1 + 's'">
-        <div class="project-image">
-          <img *ngIf="project.image" [src]="project.image" alt="proyecto">
-          <div *ngIf="!project.image" class="card-placeholder">
-            <span>{{ project.title }}</span>
-          </div>
-          <div class="overlay">
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.short }}</p>
+    <!-- Lista de proyectos + paginación -->
+    <div class="projects-side">
+      <div class="projects-list" [@pageTransition]="currentPage">
+        <div #projectCard class="project-card" *ngFor="let project of pagedProjects"
+          (click)="goToProjectSection(project)" [class.active]="selectedProject === project">
+          <div class="project-image">
+            <img *ngIf="project.image" [src]="project.image" alt="proyecto">
+            <div *ngIf="!project.image" class="card-placeholder">
+              <span>{{ project.title }}</span>
+            </div>
+            <div class="overlay">
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.short }}</p>
+            </div>
           </div>
         </div>
       </div>
 
+      <nav class="projects-pager" *ngIf="totalPages > 1" aria-label="Paginación de proyectos">
+        <div class="pager-controls">
+          <button type="button" class="pager-arrow is-prev" (click)="prevPage()" [disabled]="currentPage === 0"
+            aria-label="Ver proyectos anteriores">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15 5 8 12l7 7" />
+            </svg>
+          </button>
+
+          <div class="pager-rail">
+            <button type="button" class="rail-segment" *ngFor="let page of pages" [class.is-active]="page === currentPage"
+              (click)="goToPage(page)" [attr.aria-current]="page === currentPage ? 'true' : null"
+              [attr.aria-label]="'Ir a la página ' + (page + 1) + ' de ' + totalPages">
+              <span class="rail-fill"></span>
+            </button>
+          </div>
+
+          <button type="button" class="pager-arrow is-next" (click)="nextPage()"
+            [disabled]="currentPage === totalPages - 1" aria-label="Ver proyectos siguientes">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="pager-count" aria-live="polite">
+          <strong>{{ pad(rangeStart) }}—{{ pad(rangeEnd) }}</strong> de {{ pad(projects.length) }} proyectos
+        </p>
+      </nav>
     </div>
 
   </div>
