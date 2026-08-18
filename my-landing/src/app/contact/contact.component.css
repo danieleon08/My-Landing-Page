@@ -15,16 +15,6 @@
   position: relative;
 }
 
-.section-title2::after {
-  content: '';
-  display: block;
-  width: 50px;
-  height: 3px;
-  background: var(--color-second);
-  margin: 14px auto 0;
-  border-radius: 2px;
-}
-
 .contact-container {
   max-width: 1200px;
   margin: 0 auto;

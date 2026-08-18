@@ -117,23 +117,13 @@
 
 .detail-content h3 {
   color: var(--color-second);
-  font-size: 1.9rem;
+  font-size: 2.3rem;
   line-height: 1.25;
-  margin: 0 0 18px;
-  padding-left: 16px;
+  margin-bottom: 25px;
+  padding-left: 0px;
   position: relative;
 }
 
-.detail-content h3::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 4px;
-  bottom: 4px;
-  width: 4px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, var(--color-second), var(--color-title));
-}
 
 .detail-content p.descripcion {
   color: var(--color-text2);
