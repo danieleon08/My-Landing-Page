@@ -102,6 +102,7 @@
 .contact-btn { background: var(--color-btn-contact); color: var(--color-text-primary); }
 .linkedin-btn { background: var(--color-btn-linkedin); color: var(--color-text-primary); }
 .github-btn { background: var(--color-btn-github); color: var(--color-text-primary); }
+.youtube-btn { background: var(--color-btn-youtube); color: var(--color-text-primary); }
 .cv-btn { background: var(--color-btn-cv); color: var(--color-text-primary); }
 
 .btn:hover {
