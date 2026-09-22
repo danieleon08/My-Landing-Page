@@ -25,14 +25,16 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Pruebas, verificación y validación del software'
       ],
       certificado: '/assets/images/certificado-calidad-software.png' },
-    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAMBwFp4blXgNy24gKGab6WDL8IiVktJNvgQ&s', title: 'Nube de AWS', description: 'Curso ofrecido por AWS para saber manejar su nube y poder elegir correctamente entre todos los servicios que ofrece', modalidad: 'Online',
+    { image: 'https://www.genwords.com/wp-content/uploads/2017/03/HubSpot-1.jpg', title: 'Curso en marketing digital - HubSpot', description: 'El titular de este certificado es competente en marketing digital con mentalidad inbound. Conoce como crear contenidos para motores de busqueda, optimizar un sitio web, crear una estrategia de redes sociales, usar videos para atraer a su audiencia, amplificar mensajes con publicidad de pago y medir los resultados de sus esfuerzos.', modalidad: 'Online',
       caracteristicas: [
-        'Servicios principales de cómputo, almacenamiento y redes',
-        'Criterios para elegir el servicio adecuado a cada caso',
-        'Modelos de costos y buenas prácticas de la nube',
-        'Seguridad y disponibilidad en arquitecturas AWS'
+        'Definir la mejor estrategia de SEO para tu empresa',
+        'Cómo crear un email de alto rendimiento',
+        'Crear contenido de blog que tu audiencia quiera leer y compartir',
+        'Mejorar el rendimiento del sitio web',
+        'Crear una estrategia de video marketing exitosa',
+        'Desarrollar una estrategia de redes sociales'
       ],
-      certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAMBwFp4blXgNy24gKGab6WDL8IiVktJNvgQ&s' },
+      certificado: '/assets/images/certificadomarkeringdigitalhubspot.png' },
     { image: 'https://www.javeriana.edu.co/recursosdb/704339/6116923/Mesa%20de%20trabajo%2099%20copia%203.png/52cb4ae7-0b89-8087-1af3-e8ce7ed92796', title: 'Javeriana Territorio Emprendedor', description: 'Participé en el programa "Javeriana Territorio Emprendedor".', modalidad: 'Presencial',
       caracteristicas: [
         'Validación de ideas y modelos de negocio',
@@ -41,7 +43,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Trabajo colaborativo en proyectos reales'
       ],
       certificado: '/assets/images/certificado-emprendimiento-javeriana.png' },
-    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Pw9vZvgrTOe4Z3OLIwdOjQqXmM5bgKz1Hw&s', title: 'Prompting Responsable - Microsoft', description: 'Curso de prompting responsable en IA, desarrollado por Microsoft y Founderz.', modalidad: 'Online',
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4lxgP9MCKfhisxdqCvKsGy0VYAfpWSfIPSQIHWsZSrsp6I6lmZKPGdRs&s=10', title: 'Prompting Responsable - Microsoft', description: 'Curso de prompting responsable en IA, desarrollado por Microsoft y Founderz.', modalidad: 'Online',
       caracteristicas: [
         'Principios de uso responsable de la IA generativa',
         'Diseño de prompts efectivos y éticos',
@@ -57,7 +59,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Gramática y vocabulario de nivel intermedio'
       ],
       certificado: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFmSHVHNeO1x6dCPXq5d1Fb_33f9UXdbaonw&s' },
-    { image: '/assets/images/curso-transformacion-digital.jpeg', title: 'Transformación Digital - MIT', description: 'Curso de Transformación Digital para empresas, MIT Professional Education.', modalidad: 'Online',
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-2BTegCPjh5NXNFlQcdfxPFbdV3Y_1bSgzCkjZ4Yn_jp__Zx9Ysf1B8Tr&s=10', title: 'Transformación Digital - MIT', description: 'Curso de Transformación Digital para empresas, MIT Professional Education.', modalidad: 'Online',
       caracteristicas: [
         'Estrategias de transformación digital empresarial',
         'Impacto de las tecnologías emergentes en los negocios',
