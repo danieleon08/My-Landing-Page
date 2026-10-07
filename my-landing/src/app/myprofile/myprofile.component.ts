@@ -6,7 +6,11 @@ import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
   styleUrls: ['./myprofile.component.css']
 })
 export class MyprofileComponent implements OnInit, OnDestroy {
-  
+
+  // 💬 WhatsApp con mensaje predeterminado
+  private readonly whatsappNumber = '573182018778';
+  private readonly whatsappMessage = '¡Hola Daniel! 👋 ¿Cómo estás? 😊';
+  readonly whatsappUrl = `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(this.whatsappMessage)}`;
 
   // 🌟 Palabras dinámicas
   words: string[] = [

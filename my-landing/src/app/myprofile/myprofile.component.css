@@ -160,6 +160,41 @@
   }
 }
 
+/* 💬 BOTÓN FLOTANTE DE WHATSAPP (encima del botón del chatbot) */
+.whatsapp-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 95px; /* 20px (chatbot) + 60px (alto chatbot) + 15px de separación */
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+  z-index: 99998; /* Debajo de la ventana del chatbot si está abierta */
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.whatsapp-btn svg {
+  width: 60%;
+  height: 60%;
+}
+
+.whatsapp-btn:hover,
+.whatsapp-btn:focus-visible {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+}
+
+.whatsapp-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
 /* --- 📱 RESPONSIVE --- */
 @media (max-width: 1024px) {
   .intro-text {
@@ -205,5 +240,15 @@
     box-shadow: 0px 0px 8px var(--color-title),
       inset 0px 0px 8px var(--color-title);
     opacity: 0.3;
+  }
+}
+
+/* 💬 WhatsApp: mismo tamaño y alineación que el chatbot en móvil */
+@media (max-width: 576px) {
+  .whatsapp-btn {
+    width: 55px;
+    height: 55px;
+    right: 15px;
+    bottom: 85px; /* 20px (chatbot) + 55px (alto chatbot) + 10px de separación */
   }
 }

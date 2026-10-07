@@ -28,8 +28,10 @@
 }
 
 .profile-pic {
-  width: 110px;
-  height: 110px;
+  /* Más grande, pero se reduce en pantallas bajas para no desbordar el sidebar */
+  width: clamp(110px, 19vh, 150px);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   border-radius: 50%;
   overflow: hidden;
   margin: 0 auto 15px auto;
@@ -144,8 +146,10 @@
 }
 
 .profile-picmov {
-  width: 100px;
-  height: 100px;
+  /* Más grande, adaptándose al ancho del celular */
+  width: clamp(110px, 36vw, 140px);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   border-radius: 50%;
   overflow: hidden;
   margin: 0 auto 12px auto;

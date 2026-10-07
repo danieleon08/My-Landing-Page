@@ -6,7 +6,10 @@
        dentro del componente Aboutme. -->
 
   <!-- 📱 Pestaña lateral en móviles -->
-  <div *ngIf="isMobile" class="sidebar-tab" (click)="toggleSidebar()">☰</div>
+  <div *ngIf="isMobile" class="sidebar-tab" (click)="toggleSidebar()" role="button"
+    aria-label="Ver mi información personal" title="Mi perfil">
+    <i class="fas fa-user-circle"></i>
+  </div>
 
   <!-- Overlay borroso -->
   <div *ngIf="sidebarOpen" class="overlay" (click)="toggleSidebar()"></div>
