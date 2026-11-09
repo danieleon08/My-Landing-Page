@@ -17,7 +17,7 @@
   <!-- Sidebar en móviles, forzado como sidebar -->
   <app-header *ngIf="sidebarOpen && isMobile" class="mobile-sidebar" [forceSidebar]="true"></app-header>
 
-  <main class="content" [ngClass]="{ 'with-sidebar': layoutConSidebar }">
+  <main #content class="content" [class.with-sidebar]="layoutConSidebar">
     <router-outlet></router-outlet>
     <app-footer></app-footer>
   </main>

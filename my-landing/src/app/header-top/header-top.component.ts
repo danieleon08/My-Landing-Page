@@ -1,11 +1,13 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, NgZone, OnDestroy, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-header-top',
   templateUrl: './header-top.component.html',
   styleUrls: ['./header-top.component.css']
 })
-export class HeaderTopComponent implements OnInit {
+export class HeaderTopComponent implements OnInit, OnDestroy {
+
+  constructor(private zone: NgZone, private cdr: ChangeDetectorRef) {}
 
   navItems = [
     { name: 'Inicio', url: '#', icon: 'fas fa-home' },
@@ -18,12 +20,28 @@ export class HeaderTopComponent implements OnInit {
   activeTab = 'Inicio';
   isMobile = false;
 
+  private scrollRaf = 0;
+
   ngOnInit() {
     this.checkScreenSize();
-    window.addEventListener('resize', () => this.checkScreenSize());
+    // El scroll se escucha fuera de la zona de Angular (passive) y se agrupa
+    // en un solo cálculo por frame: así no se dispara la detección de cambios
+    // de toda la app en cada evento de scroll, ni se fuerzan lecturas de
+    // layout repetidas mientras el sidebar entra/sale.
+    this.zone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.onScrollEvent, { passive: true });
+    });
     this.onWindowScroll(); // Check initial position
   }
 
+  ngOnDestroy() {
+    // Este componente se crea/destruye al pasar por "Sobre mí":
+    // limpiamos los listeners para no acumularlos.
+    window.removeEventListener('scroll', this.onScrollEvent);
+    cancelAnimationFrame(this.scrollRaf);
+  }
+
+  @HostListener('window:resize')
   checkScreenSize() {
     this.isMobile = window.innerWidth < 768;
   }
@@ -95,7 +113,21 @@ export class HeaderTopComponent implements OnInit {
   lastScrollTop = 0;
   isHidden = false;
 
-  @HostListener('window:scroll', [])
+  /** Agrupa los eventos de scroll en un único cálculo por frame. */
+  private onScrollEvent = () => {
+    if (this.scrollRaf) return;
+    this.scrollRaf = requestAnimationFrame(() => {
+      this.scrollRaf = 0;
+      const prevHidden = this.isHidden;
+      const prevTab = this.activeTab;
+      this.onWindowScroll();
+      // Solo se actualiza la vista (de este componente) si algo cambió.
+      if (prevHidden !== this.isHidden || prevTab !== this.activeTab) {
+        this.cdr.detectChanges();
+      }
+    });
+  };
+
   onWindowScroll() {
     const st = window.pageYOffset || document.documentElement.scrollTop;
 

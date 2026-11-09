@@ -12,48 +12,15 @@
   font-family: var(--font-title);
 }
 
-/* 🌌 NUEVO FONDO ANIMADO CON CÍRCULOS FLOTANTES */
-.container {
+/* 🌌 FONDO ANIMADO WEBGL: FIBRAS FANTASMA (cubre toda la portada) */
+.hero-bg {
   position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 70%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 0;
-  /* Detrás del texto */
+  inset: 0;
   width: 100%;
-}
-
-.item {
-  position: absolute;
-  background-color: transparent;
-  width: calc(var(--i) * 9vmin);
-  height: calc(var(--i) * 5vmin);
-  border-radius: 50%;
-  border: 0.4vmin solid var(--color-title);
-  transform-style: preserve-3d;
-  transform: rotateX(70deg) translateZ(50px);
-  animation: my-move 3s ease-in-out calc(var(--i) * 0.08s) infinite;
-  box-shadow: 0px 0px 8px var(--color-title),
-    inset 0px 0px 8px var(--color-title);
-  opacity: 0.3;
-}
-
-@keyframes my-move {
-
-  0%,
-  100% {
-    transform: rotateX(70deg) translateZ(50px) translateY(0px);
-    filter: hue-rotate(0deg);
-  }
-
-  50% {
-    transform: rotateX(70deg) translateZ(50px) translateY(-50vmin);
-    filter: hue-rotate(180deg);
-  }
+  height: 100%;
+  z-index: 0;
+  /* Los eventos del ratón se escuchan en window: el canvas no bloquea nada */
+  pointer-events: none;
 }
 
 /* 🌈 OVERLAY (TEXTO ENCIMA DEL FONDO) */
@@ -66,6 +33,8 @@
   align-items: center;
   position: relative;
   z-index: 2;
+  /* Halo oscuro suave detrás del texto para mantener la legibilidad */
+  background: radial-gradient(ellipse 55% 35% at 50% 50%, rgba(6, 5, 14, 0.55), rgba(6, 5, 14, 0) 70%);
 }
 
 .intro-text {
@@ -213,33 +182,8 @@
     padding: 0 10px;
   }
 
-  .container {
-    position: absolute;
-    top: 30%;
-    left: 50%;
-    transform: translateX(-50%);
-    height: 70%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 0;
-    /* Detrás del texto */
-    width: 100%;
-  }
-
-  .item {
-    position: absolute;
-    background-color: transparent;
-    width: calc(var(--i) * 5vmin);
-    height: calc(var(--i) * 6vmin);
-    border-radius: 50%;
-    border: 0.4vmin solid var(--color-title);
-    transform-style: preserve-3d;
-    transform: rotateX(70deg) translateZ(50px);
-    animation: my-move 3s ease-in-out calc(var(--i) * 0.08s) infinite;
-    box-shadow: 0px 0px 8px var(--color-title),
-      inset 0px 0px 8px var(--color-title);
-    opacity: 0.3;
+  .overlay {
+    background: radial-gradient(ellipse 80% 30% at 50% 50%, rgba(6, 5, 14, 0.6), rgba(6, 5, 14, 0) 70%);
   }
 }
 

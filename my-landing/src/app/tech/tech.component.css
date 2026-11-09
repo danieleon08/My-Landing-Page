@@ -11,14 +11,21 @@
   color: var(--color-main2);
 }
 
+/* Grilla en pirámide invertida.
+   Se trabaja con MEDIAS columnas: cada icono ocupa 2 (span 2), de modo que una
+   fila con un icono menos se desplaza media tarjeta y queda centrada.
+   --card y --gap se ajustan por breakpoint; --cols lo fija el componente. */
 .tech-icons {
+  --card: 140px;
+  --gap: 40px;
+  --cols: 2;
   display: grid;
-  grid-template-columns: repeat(auto-fit, 140px);
+  grid-template-columns: repeat(var(--cols), calc((var(--card) - var(--gap)) / 2));
   justify-items: center;
   justify-content: center;
   max-width: 1000px;
   margin: 0 auto;
-  gap: 40px;
+  gap: var(--gap);
 }
 
 .tech-icon {
@@ -234,9 +241,8 @@
   }
 
   .tech-icons {
-    grid-template-columns: repeat(auto-fit, 120px);
-    justify-content: center;
-    gap: 30px;
+    --card: 120px;
+    --gap: 30px;
   }
 
   .tech-icon {
@@ -260,9 +266,8 @@
   }
 
   .tech-icons {
-    grid-template-columns: repeat(2, 100px);
-    justify-content: center;
-    gap: 20px;
+    --card: 100px;
+    --gap: 20px;
     padding: 0 10px;
   }
 

@@ -12,7 +12,10 @@
   flex: 1;
   margin-left: 0;
   width: 100%; /* ocupa todo el ancho cuando no hay sidebar */
-  transition: all 0.5s ease;
+  /* El desplazamiento al entrar/salir el sidebar se anima desde
+     AppComponent (FLIP sobre `left`), sin recalcular el layout por frame.
+     `position: relative` es necesario para que `left` tenga efecto. */
+  position: relative;
 }
 
 /* Contenido con sidebar */

@@ -2,6 +2,26 @@
 .contact-section {
   background: var(--color-main);
   padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo con líneas: réplica del de habilidades.component.css */
+.grid-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--color-main) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-main2) 1px, transparent 1px);
+  background-size: 20px 30px;
+}
+
+/* El contenido queda por encima del fondo */
+.contact-section > .section-title2,
+.contact-section > .contact-container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-title2 {
@@ -57,13 +77,18 @@
   padding: 14px 18px;
   border-radius: 10px;
   border-left: 3px solid transparent;
-  background: rgba(255, 255, 255, 0.03);
+  /* Opaco para tapar las líneas del fondo. Es el mismo tono de antes
+     (3% de blanco sobre --color-main), ya mezclado; #0e0d16 es el respaldo. */
+  background: #0e0d16;
+  background: color-mix(in srgb, #ffffff 3%, var(--color-main));
   transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
 
 .contact-method:hover {
   border-left-color: var(--color-second);
-  background: rgba(235, 94, 40, 0.06);
+  /* Mismo tinte naranja del hover original (6% sobre --color-main), opaco */
+  background: #140a10;
+  background: color-mix(in srgb, var(--color-second) 6%, var(--color-main));
   transform: translateX(5px);
 }
 

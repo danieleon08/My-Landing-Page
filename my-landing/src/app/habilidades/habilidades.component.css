@@ -18,12 +18,8 @@
   background-image: linear-gradient(to right, var(--color-main) 1px, transparent 1px),
     linear-gradient(to bottom, var(--color-main2) 1px, transparent 1px);
   background-size: 20px 30px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%,
-      var(--color-main) 80%,
-      transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%,
-      var(--color-main) 80%,
-      transparent 100%);
+  /* Sin máscara: las líneas cubren la sección completa, hasta el final.
+     (El mismo fondo se replica en contact.component.css) */
 }
 
 /* === CONTENIDO INTERIOR === */

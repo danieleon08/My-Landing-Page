@@ -1,11 +1,23 @@
-import { Component, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, NgZone, OnDestroy } from '@angular/core';
+
+/** Posición de un icono dentro de la grilla de la pirámide. */
+interface IconSlot {
+  col: string; // valor para grid-column, p. ej. "3 / span 2"
+  row: number; // valor para grid-row
+}
+
+/** Distribución en pirámide invertida de una categoría. */
+interface PyramidLayout {
+  cols: number;     // número de medias columnas de la grilla (2 × fila más ancha)
+  slots: IconSlot[];
+}
 
 @Component({
   selector: 'app-tech',
   templateUrl: './tech.component.html',
   styleUrls: ['./tech.component.css']
 })
-export class TechComponent implements AfterViewInit {
+export class TechComponent implements AfterViewInit, OnDestroy {
 
   // 🌟 Tecnologías organizadas por áreas fundamentales
   techCategories = [
@@ -89,12 +101,19 @@ export class TechComponent implements AfterViewInit {
     }
   ];
 
-  constructor(private el: ElementRef) { }
+  /** Distribución en pirámide de cada categoría (mismo orden que techCategories). */
+  layouts: PyramidLayout[] = this.buildLayouts(Infinity);
+
+  private maxPerRow = Infinity;
+  private intersectionObserver?: IntersectionObserver;
+  private resizeObserver?: ResizeObserver;
+
+  constructor(private el: ElementRef<HTMLElement>, private zone: NgZone) { }
 
   ngAfterViewInit(): void {
     const icons = this.el.nativeElement.querySelectorAll('.tech-icon');
 
-    const observer = new IntersectionObserver((entries) => {
+    this.intersectionObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
@@ -104,6 +123,78 @@ export class TechComponent implements AfterViewInit {
       });
     }, { threshold: 0.2 });
 
-    icons.forEach((icon: Element) => observer.observe(icon));
+    icons.forEach((icon: Element) => this.intersectionObserver!.observe(icon));
+
+    // Recalcula cuántos iconos caben por fila cuando cambia el ancho disponible
+    // (resize de ventana o el sidebar empujando el contenido).
+    const grid = this.el.nativeElement.querySelector<HTMLElement>('.tech-icons');
+    if (grid) {
+      this.resizeObserver = new ResizeObserver(() => this.updateMaxPerRow(grid));
+      this.resizeObserver.observe(grid);
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.intersectionObserver?.disconnect();
+    this.resizeObserver?.disconnect();
+  }
+
+  /**
+   * Lee el tamaño de tarjeta y separación desde las variables CSS (--card, --gap)
+   * para que el CSS siga siendo la única fuente de verdad por breakpoint.
+   */
+  private updateMaxPerRow(grid: HTMLElement) {
+    const style = getComputedStyle(grid);
+    const card = parseFloat(style.getPropertyValue('--card')) || 140;
+    const gap = parseFloat(style.getPropertyValue('--gap')) || 40;
+    const width = grid.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const maxPerRow = Math.max(1, Math.floor((width + gap) / (card + gap)));
+
+    if (maxPerRow === this.maxPerRow) return;
+    this.maxPerRow = maxPerRow;
+    // ResizeObserver no está parcheado por zone.js: volvemos a la zona para que
+    // Angular aplique las nuevas posiciones.
+    this.zone.run(() => (this.layouts = this.buildLayouts(maxPerRow)));
+  }
+
+  private buildLayouts(maxPerRow: number): PyramidLayout[] {
+    return this.techCategories.map(category =>
+      this.toSlots(this.pyramidRows(category.technologies.length, maxPerRow))
+    );
+  }
+
+  /**
+   * Reparte n iconos en filas decrecientes (pirámide invertida): 10 → 4·3·2·1,
+   * 7 → 4·2·1, 6 → 3·2·1, 4 → 3·1. Ninguna fila supera maxPerRow.
+   */
+  private pyramidRows(n: number, maxPerRow: number): number[] {
+    const rows: number[] = [];
+    let left = n;
+    while (left > 0) {
+      // k = mayor entero con k(k+1)/2 <= left (pirámide perfecta k, k-1, ..., 1)
+      const k = Math.floor((Math.sqrt(8 * left + 1) - 1) / 2);
+      const top = k + (left > (k * (k + 1)) / 2 ? 1 : 0);
+      const size = Math.min(maxPerRow, top);
+      rows.push(size);
+      left -= size;
+    }
+    return rows;
+  }
+
+  /**
+   * Convierte las filas en posiciones de grilla. La grilla usa medias columnas
+   * (cada icono ocupa 2), así una fila con un icono menos se desplaza media
+   * tarjeta y queda perfectamente centrada bajo la anterior.
+   */
+  private toSlots(rows: number[]): PyramidLayout {
+    const widest = rows[0] ?? 1;
+    const slots: IconSlot[] = [];
+    rows.forEach((size, rowIndex) => {
+      const offset = widest - size; // medias columnas a desplazar
+      for (let j = 0; j < size; j++) {
+        slots.push({ col: `${offset + 2 * j + 1} / span 2`, row: rowIndex + 1 });
+      }
+    });
+    return { cols: widest * 2, slots };
   }
 }

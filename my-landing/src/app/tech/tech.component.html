@@ -3,12 +3,15 @@
   <h2 class="section-title2">Lenguajes y Herramientas</h2>
   
   <div class="tech-categories">
-    <div class="tech-category" *ngFor="let category of techCategories">
+    <div class="tech-category" *ngFor="let category of techCategories; let c = index">
       <h3>{{ category.name }}</h3>
-      
-      <div class="tech-icons">
-        <div class="tech-icon" 
+
+      <!-- Pirámide invertida: las posiciones se calculan en el componente -->
+      <div class="tech-icons" [style.--cols]="layouts[c].cols">
+        <div class="tech-icon"
              *ngFor="let tech of category.technologies; let i = index"
+             [style.grid-column]="layouts[c].slots[i].col"
+             [style.grid-row]="layouts[c].slots[i].row"
              [style.animation-delay]="i * 0.1 + 's'">
           <i [class]="tech.icon" [style.color]="tech.color"></i>
           <span>{{ tech.name }}</span>

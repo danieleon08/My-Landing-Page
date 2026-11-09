@@ -5,6 +5,26 @@
 .projects-section {
   background: var(--color-main);
   padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo con líneas: réplica del de habilidades.component.css */
+.grid-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--color-main) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-main2) 1px, transparent 1px);
+  background-size: 20px 30px;
+}
+
+/* El contenido queda por encima del fondo */
+.projects-section > .section-title2,
+.projects-section > .projects-container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-title2 {
