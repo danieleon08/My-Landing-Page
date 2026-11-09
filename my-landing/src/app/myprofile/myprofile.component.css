@@ -132,8 +132,8 @@
 /* 💬 BOTÓN FLOTANTE DE WHATSAPP (encima del botón del chatbot) */
 .whatsapp-btn {
   position: fixed;
-  right: 20px;
-  bottom: 95px; /* 20px (chatbot) + 60px (alto chatbot) + 15px de separación */
+  right: 24px;
+  bottom: 28px;
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -192,7 +192,7 @@
   .whatsapp-btn {
     width: 55px;
     height: 55px;
-    right: 15px;
-    bottom: 85px; /* 20px (chatbot) + 55px (alto chatbot) + 10px de separación */
+    right: 16px;
+    bottom: 22px;
   }
 }
