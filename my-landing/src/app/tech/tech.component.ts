@@ -32,8 +32,7 @@ export class TechComponent implements AfterViewInit, OnDestroy {
         { name: 'TailwindCSS', icon: 'fas fa-wind', color: '#38B2AC' },
         { name: 'CSS3', icon: 'fab fa-css3-alt', color: '#1572B6' },
         { name: 'HTML5', icon: 'fab fa-html5', color: '#E34F26' },
-        { name: 'Figma', icon: 'fab fa-figma', color: '#F24E1E' },
-        { name: 'Canva', icon: 'fas fa-paint-brush', color: '#00C4CC' }
+        { name: 'Figma', icon: 'fab fa-figma', color: '#F24E1E' }
       ]
     },
     {
@@ -43,8 +42,7 @@ export class TechComponent implements AfterViewInit, OnDestroy {
         { name: 'Spring Boot', icon: 'fas fa-leaf', color: '#6DB33F' },
         { name: 'Java', icon: 'fab fa-java', color: '#007396' },
         { name: 'C', icon: 'fas fa-copyright', color: '#A8B9CC' },
-        { name: 'C++', icon: 'fas fa-code', color: '#00599C' },
-        { name: 'Prolog', icon: 'fas fa-diagram-project', color: '#E61B23' }
+        { name: 'C++', icon: 'fas fa-code', color: '#00599C' }
       ]
     },
     {
@@ -69,11 +67,9 @@ export class TechComponent implements AfterViewInit, OnDestroy {
       name: 'Databases',
       technologies: [
         { name: 'PostgreSQL', icon: 'fas fa-database', color: '#336791' },
-        { name: 'MongoDB', icon: 'fas fa-leaf', color: '#47A248' },
         { name: 'MySQL', icon: 'fas fa-database', color: '#4479A1' },
         { name: 'Firebase', icon: 'fas fa-fire', color: '#FFCA28' },
-        { name: 'Supabase', icon: 'fas fa-bolt', color: '#34b27b' },
-        { name: 'Oracle', icon: 'fas fa-database', color: '#F80000' }
+        { name: 'Supabase', icon: 'fas fa-bolt', color: '#34b27b' }
       ]
     },
     {
@@ -81,22 +77,7 @@ export class TechComponent implements AfterViewInit, OnDestroy {
       technologies: [
         { name: 'Docker', icon: 'fab fa-docker', color: '#2496ED' },
         { name: 'Git', icon: 'fab fa-git-alt', color: '#F05032' },
-        { name: 'GitHub', icon: 'fab fa-github', color: '#181717' },
-        { name: 'AWS', icon: 'fab fa-aws', color: '#FF9900' },
-        { name: 'Azure', icon: 'fas fa-cloud', color: '#0078D7' },
-        { name: 'Linux', icon: 'fab fa-linux', color: '#FCC624' },
-        { name: 'VirtualBox', icon: 'fas fa-cube', color: '#183A61' }
-      ]
-    },
-    {
-      name: 'Development Tools & IDEs',
-      technologies: [
-        { name: 'VS Code', icon: 'fas fa-code', color: '#007ACC' },
-        { name: 'IntelliJ IDEA', icon: 'fas fa-lightbulb', color: '#000000' },
-        { name: 'NetBeans', icon: 'fas fa-leaf', color: '#1B6AC6' },
-        { name: 'Visual Paradigm', icon: 'fas fa-sitemap', color: '#E30022' },
-        { name: 'Bizagi', icon: 'fas fa-diagram-project', color: '#00AEEF' },
-        { name: 'GNS3', icon: 'fas fa-network-wired', color: '#FF6F00' }
+        { name: 'GitHub', icon: 'fab fa-github', color: '#181717' }, 
       ]
     }
   ];
@@ -164,19 +145,36 @@ export class TechComponent implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * Reparte n iconos en filas decrecientes (pirámide invertida): 10 → 4·3·2·1,
-   * 7 → 4·2·1, 6 → 3·2·1, 4 → 3·1. Ninguna fila supera maxPerRow.
+   * Reparte n iconos en el menor número de filas posible (para reducir la altura),
+   * cada una con un icono menos que la anterior (pirámide invertida).
+   * Ninguna fila supera maxPerRow. Ejemplos con 9 iconos:
+   * caben 9 → 9 · caben 7 → 5·4 · caben 4 → 4·3·2 · caben 2 → 2·2·2·2·1.
    */
   private pyramidRows(n: number, maxPerRow: number): number[] {
+    if (n <= 0) return [];
+    const max = Math.max(1, Math.min(maxPerRow, n));
+
+    // Con r filas decrecientes (t, t-1, ..., t-r+1) hace falta
+    // r·t - r(r-1)/2 >= n. Se busca el menor r cuyo t quepa en la fila.
+    for (let r = 1; r <= n; r++) {
+      const top = Math.ceil((n + (r * (r - 1)) / 2) / r);
+      if (top > max) continue;
+      if (top - r + 1 < 1) break; // ya no hay pirámide válida
+
+      const rows: number[] = [];
+      let left = n;
+      for (let i = 0; left > 0; i++) {
+        const size = Math.min(top - i, left);
+        rows.push(size);
+        left -= size;
+      }
+      return rows;
+    }
+
+    // Espacio muy reducido: filas llenas de `max` iconos.
     const rows: number[] = [];
-    let left = n;
-    while (left > 0) {
-      // k = mayor entero con k(k+1)/2 <= left (pirámide perfecta k, k-1, ..., 1)
-      const k = Math.floor((Math.sqrt(8 * left + 1) - 1) / 2);
-      const top = k + (left > (k * (k + 1)) / 2 ? 1 : 0);
-      const size = Math.min(maxPerRow, top);
-      rows.push(size);
-      left -= size;
+    for (let left = n; left > 0; left -= max) {
+      rows.push(Math.min(max, left));
     }
     return rows;
   }

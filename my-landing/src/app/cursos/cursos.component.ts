@@ -100,7 +100,7 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
         'Creación de mashups geolocalizados'
       ],
       certificado: '/assets/images/certificado-upm-materias.png' },
-    { image: 'https://media.informabtl.com/wp-content/uploads/2019/08/21cc5699-bigstock-158217593-e1492617639613.jpg', title: 'Curso desarrollo web con IA integrada - Udemy', description: 'Formación intensiva en desarrollo web moderno y aplicaciones inteligentes. Dominé la construcción frontend (HTML5, CSS3, JS) y backend (Node.js, Express), integrándolos con las APIs de OpenAI y DeepSeek. Aprendí a gestionar ingeniería de prompts, control de tokens y arquitectura de Asistentes/Threads, desarrollando proyectos reales como chatbots de negocios, traductores a medida y generadores multimedia (texto, imagen y audio) listos para producción.', modalidad: 'Online',
+    { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRtYr3rhtzrDJMCfXC4g0kpIXyrfiJeaFSN7Zvk0xy3A&s=10', title: 'Curso desarrollo web con IA integrada - Udemy', description: 'Formación intensiva en desarrollo web moderno y aplicaciones inteligentes. Dominé la construcción frontend (HTML5, CSS3, JS) y backend (Node.js, Express), integrándolos con las APIs de OpenAI y DeepSeek. Aprendí a gestionar ingeniería de prompts, control de tokens y arquitectura de Asistentes/Threads, desarrollando proyectos reales como chatbots de negocios, traductores a medida y generadores multimedia (texto, imagen y audio) listos para producción.', modalidad: 'Online',
       caracteristicas: [
         'Frontend con HTML5, CSS3 y JavaScript',
         'Backend con Node.js y Express',

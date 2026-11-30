@@ -51,6 +51,15 @@ import { CommonModule } from '@angular/common';
 })
 export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   projects = [
+    {
+      image: '/assets/images/pocksite_web.png', // Sin captura aún: se muestra el placeholder con el título
+      title: 'PockSite - Sitio Web de la Agencia',
+      short: 'Sitio web propio de mi agencia de desarrollo web',
+      description: 'Sitio web oficial de PockSite, la agencia de desarrollo web para emprendimientos y pymes que cofundé y en la que lidero el frontend y el producto; actualmente desplegado y en producción. Lideré el análisis, diseño y desarrollo del sitio: arquitectura de información, una interfaz de usuario propia y componentes Angular reutilizables, con el objetivo de lograr un sitio escalable, usable, moderno y optimizado. El sitio presenta el portafolio de servicios de la agencia (sitios web a medida, paneles administrativos, chatbots e integraciones con IA) y funciona como canal de captación de clientes. Se construyó con Angular y TypeScript, bajo un flujo de trabajo con Git Flow en GitHub, y sobre la misma arquitectura de componentes reutilizables con la que la agencia entrega los proyectos de sus clientes, como la Inmobiliaria MarckPluss y el Consultorio de Psicología, desplegados con Docker en infraestructura propia (VPS con Dokploy).',
+      features: ['Angular', 'TypeScript', 'HTML', 'CSS', 'UX/UI', 'Docker', 'Dokploy', 'VPS', 'Git Flow', 'Github'],
+      repoUrl: 'https://github.com/PockSite',
+      demoUrl: 'https://www.pocksite.com'
+    },
      {
       image: '/assets/images/marckpluss_web.png',
       title: 'Inmobiliaria MarckPluss - Sitio Web',
@@ -77,15 +86,6 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       features: ['Angular 15', 'Figma', 'HTML', 'CSS', 'TypeScript', 'Bootstrap', "UX/UI"],
       repoUrl: 'https://github.com/Hamburguesas-El-Portico/portico_angular',
       demoUrl: 'https://angular-el-portico-oficial.vercel.app'
-    },
-    {
-      image: '/assets/images/backend.png',
-      title: 'Sitio Web para Restaurante de Hamburguesas - Backend',
-      short: 'Gestion de productos, pedidos, clientes, domiciliarios y operadores',
-      description: 'Desarrollo del backend de la plataforma web full stack para El Pórtico, incluyendo autenticación de usuarios, seguridad, gestión de pedidos, CRUD de productos, integración con base de datos y lógica de negocio. Se implementaron servicios REST con Spring Boot, control de acceso, pruebas básicas y despliegue mediante Docker, garantizando escalabilidad y mantenimiento del sistema.',
-      features: ['Spring Boot', 'Java', 'Aronium', 'PostgreSQL', 'Docker', 'JWT Auth', 'Charts.js', "REST API", "Vercel", "Postman"],
-      repoUrl: 'https://github.com/Hamburguesas-El-Portico/portico_spring',
-      demoUrl: '#'
     },
     {
       image: '/assets/images/parkeasyapp.jpeg',
@@ -131,16 +131,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       features: ['Github Pages', 'SpringBoot', 'Gitpod', 'HTML', 'CSS', 'JS', 'Azure', 'github'],
       repoUrl: 'https://github.com/IngenieriaZ/WINBICI',
       demoUrl: '#'
-    },
-    {
-      image: '/assets/images/lionview.jpeg',
-      title: 'Emprendimiento de venta de plataformas de streaming "LION VIEW"',
-      short: 'Venta de plataformas de streaming',
-      description: 'Plataforma de comercio electrónico para venta de plataformas de streaming con atención al cliente, gestión de inventario y panel administrativo completo; ya llevo mas de tres años en el mercado y he podido generar ingresos, mienstras aprendo de areas del emprendimiento como las finanzas, la atención al cliente y el marketing digital',
-      features: ['Excel', 'WhatsApp', 'Instagram', 'Marketing'],
-      repoUrl: 'https://wa.me/qr/O7UUJEMANOWPA1',
-      demoUrl: 'https://www.instagram.com/lionview08/?hl=es'
-    },
+    }
     
   ];
 
