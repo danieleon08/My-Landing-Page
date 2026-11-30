@@ -51,7 +51,7 @@ import { trigger, transition, style, animate, query, stagger } from '@angular/an
 export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   projects = [
     {
-      image: '/assets/images/pocksite_web.png',
+      image: '/assets/images/pocksite_web.webp',
       title: 'PockSite - Sitio Web de la Agencia',
       short: 'Sitio web propio de mi agencia de desarrollo web',
       description: 'Sitio web oficial de PockSite, la agencia de desarrollo web para emprendimientos y pymes que cofundé y en la que lidero el frontend y el producto; actualmente desplegado y en producción. Lideré el análisis, diseño y desarrollo del sitio: arquitectura de información, una interfaz de usuario propia y componentes Angular reutilizables, con el objetivo de lograr un sitio escalable, usable, moderno y optimizado. El sitio presenta el portafolio de servicios de la agencia (sitios web a medida, paneles administrativos, chatbots e integraciones con IA) y funciona como canal de captación de clientes. Se construyó con Angular y TypeScript, bajo un flujo de trabajo con Git Flow en GitHub, y sobre la misma arquitectura de componentes reutilizables con la que la agencia entrega los proyectos de sus clientes, como la Inmobiliaria MarckPluss y el Consultorio de Psicología, desplegados con Docker en infraestructura propia (VPS con Dokploy).',
@@ -60,7 +60,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       demoUrl: 'https://www.pocksite.com'
     },
      {
-      image: '/assets/images/marckpluss_web.png',
+      image: '/assets/images/marckpluss_web.webp',
       title: 'Inmobiliaria MarckPluss - Sitio Web',
       short: 'Sitio web a medida para una inmobiliaria',
       description: 'Sistema web a medida desarrollado para la inmobiliaria MarckPluss, actualmente desplegado y en uso por la empresa. Incluye una landing page moderna y elegante que comunica la identidad de la marca, sus canales de contacto y el catálogo de inmuebles en venta y alquiler. Cada inmueble puede consultarse en detalle y ofrece redirección automática al WhatsApp corporativo para agilizar la atención. El sitio integra además un chatbot que responde a las preguntas frecuentes de la empresa. El catálogo se consume en tiempo real desde la API Domus, donde el encargado administra todos los inmuebles con sus respectivos atributos. El proyecto se construyó con Angular en el frontend y FastAPI en el backend, bajo una arquitectura orientada a servicios con patrón de microservicios para gestionar la comunicación entre ambas capas, cumpliendo con estándares profesionales de seguridad y desarrollo.',
@@ -69,7 +69,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       demoUrl: 'https://www.marckplussinmobiliaria.com'
     },
      {
-      image: '/assets/images/psicologa_natalia.png',
+      image: '/assets/images/psicologa_natalia.webp',
       title: 'Consultorio de Psicología - Sitio Web',
       short: 'Sitio web a medida para un consultorio de psicología',
       description: 'Sistema web a medida desarrollado para el consultorio de la psicóloga clínica Natalia Guecha, actualmente desplegado y en uso. Cuenta con una landing page llamativa y personalizada según la identidad que la profesional buscaba reflejar, presentando información sobre la psicóloga, sus canales de contacto, testimonios de pacientes, productos digitales y las consultorías que ofrece. Cada servicio incluye redirección automática al WhatsApp de la profesional para resolver dudas y concretar la venta. El proyecto se construyó con Angular en el frontend y FastAPI en el backend, bajo una arquitectura orientada a servicios con patrón de microservicios para gestionar la comunicación entre ambas capas, cumpliendo con estándares profesionales de seguridad y desarrollo.',
@@ -96,7 +96,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       demoUrl: 'https://www.youtube.com/shorts/cba7RciYqsI'
     },
     {
-      image: '/assets/images/sinapsis.png',
+      image: '/assets/images/sinapsis.webp',
       title: 'Marketplace web para La Fundación Sinapsis',
       short: 'Marketing y automatización IA',
       description: 'Desarrollo y mantenimiento de un marketplace digital orientado a estudiantes con discapacidades mentales, utilizando WordPress y el plugin Elementor para el diseño y optimización del sitio web. Se integró TiendaNube como plataforma de comercio electrónico, habilitando una pasarela de compras completa y funcional. Además, se realizaron labores de marketing digital, análisis de estrategias de mercado para atraer clientes en línea, y creación de contenido, incluyendo la ejecución de talleres formativos dentro de la fundación, con enfoque social e inclusivo.',
