@@ -95,6 +95,15 @@
   transform: scale(1.2);
 }
 
+/* Logo de Vercel (triángulo): Font Awesome no lo incluye */
+.tech-icon i.icon-vercel {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(50% 8%, 100% 92%, 0 92%);
+}
+
 /* Nombre debajo del icono */
 .tech-icon span {
   font-size: 0.9rem;

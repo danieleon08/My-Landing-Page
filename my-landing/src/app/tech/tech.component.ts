@@ -40,6 +40,7 @@ export class TechComponent implements AfterViewInit, OnDestroy {
       technologies: [
         { name: 'Node.js', icon: 'fab fa-node-js', color: '#339933' },
         { name: 'Spring Boot', icon: 'fas fa-leaf', color: '#6DB33F' },
+        { name: 'FastAPI', icon: 'fas fa-bolt', color: '#009688' },
         { name: 'Java', icon: 'fab fa-java', color: '#007396' },
         { name: 'C', icon: 'fas fa-copyright', color: '#A8B9CC' },
         { name: 'C++', icon: 'fas fa-code', color: '#00599C' }
@@ -77,7 +78,9 @@ export class TechComponent implements AfterViewInit, OnDestroy {
       technologies: [
         { name: 'Docker', icon: 'fab fa-docker', color: '#2496ED' },
         { name: 'Git', icon: 'fab fa-git-alt', color: '#F05032' },
-        { name: 'GitHub', icon: 'fab fa-github', color: '#181717' }, 
+        { name: 'GitHub', icon: 'fab fa-github', color: '#181717' },
+        { name: 'Vercel', icon: 'icon-vercel', color: '#FFFFFF' },
+        { name: 'Dokploy', icon: 'fas fa-server', color: '#A1A1AA' },
       ]
     }
   ];
