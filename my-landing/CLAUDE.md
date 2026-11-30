@@ -36,7 +36,7 @@ For local development, you need two terminal windows:
 ## Architecture
 
 ### Frontend Structure (`src/app/`)
-- **Components**: Each major section has its own component (aboutme, projects, experiences, habilidades, cursos, contact, chatbot, exchange, tech, etc.)
+- **Components**: Each major section has its own component (aboutme, projects, experiences, habilidades, cursos, contact, chatbot, tech, etc.)
 - **Routing**: Defined in `app-routing.module.ts`
 - **Assets**: Images, videos, and PDF (CV) stored in `src/assets/`
 - **Styling**: Global styles in `src/styles.css`, component-level CSS files alongside templates
