@@ -32,7 +32,9 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/.angular/cache
+/.angular/
+.next/
+*.log
 .sass-cache/
 /connect.lock
 /coverage

@@ -1,5 +1,32 @@
+# Dependencias y salidas de build (Vercel instala y compila en su servidor)
 node_modules
-.next
 dist
+out-tsc
+tmp
+.next
+
+# Cachés locales (la de Angular en .angular/ supera 1 GB)
+.angular
+.cache
+.sass-cache
+coverage
+
+# Control de versiones, editores y herramientas locales
 .git
 .vercel
+.vscode
+.idea
+.github
+.agents
+.claude
+skills-lock.json
+
+# Variables de entorno (en producción se configuran en el panel de Vercel)
+.env
+.env.*
+
+# Logs y archivos del sistema
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
