@@ -1,6 +1,5 @@
 import { Component, AfterViewInit, OnInit, OnDestroy, ElementRef, NgZone, ViewChildren, QueryList } from '@angular/core';
-import { trigger, transition, style, animate, query, stagger, keyframes } from '@angular/animations';
-import { CommonModule } from '@angular/common';
+import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 
 @Component({
   selector: 'app-projects',
@@ -52,7 +51,7 @@ import { CommonModule } from '@angular/common';
 export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   projects = [
     {
-      image: '/assets/images/pocksite_web.png', // Sin captura aún: se muestra el placeholder con el título
+      image: '/assets/images/pocksite_web.png',
       title: 'PockSite - Sitio Web de la Agencia',
       short: 'Sitio web propio de mi agencia de desarrollo web',
       description: 'Sitio web oficial de PockSite, la agencia de desarrollo web para emprendimientos y pymes que cofundé y en la que lidero el frontend y el producto; actualmente desplegado y en producción. Lideré el análisis, diseño y desarrollo del sitio: arquitectura de información, una interfaz de usuario propia y componentes Angular reutilizables, con el objetivo de lograr un sitio escalable, usable, moderno y optimizado. El sitio presenta el portafolio de servicios de la agencia (sitios web a medida, paneles administrativos, chatbots e integraciones con IA) y funciona como canal de captación de clientes. Se construyó con Angular y TypeScript, bajo un flujo de trabajo con Git Flow en GitHub, y sobre la misma arquitectura de componentes reutilizables con la que la agencia entrega los proyectos de sus clientes, como la Inmobiliaria MarckPluss y el Consultorio de Psicología, desplegados con Docker en infraestructura propia (VPS con Dokploy).',
@@ -161,7 +160,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     this.zone.run(() => this.applyPageSize(event.matches));
   };
 
-  constructor(private el: ElementRef, private zone: NgZone) { }
+  constructor(private zone: NgZone) { }
 
   ngOnInit(): void {
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {

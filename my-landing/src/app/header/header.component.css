@@ -58,13 +58,6 @@
   margin: 5px 0;
 }
 
-.focus {
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--color-second);
-  margin-bottom: 18px;
-}
-
 .contact-info {
   font-size: 13px;
   color: var(--color-text2);
@@ -202,49 +195,6 @@
   gap: 8px;
 }
 
-
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 20px;
-}
-
-.logo {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--color-text2);
-}
-
-.menu-btn {
-  font-size: 1.8rem;
-  background: none;
-  border: none;
-  color: var(--color-text2);
-  cursor: pointer;
-}
-
-.mobile-menu {
-  background: var(--color-main);
-  padding: 15px 20px;
-  border-top: 1px solid rgba(255,255,255,0.2);
-}
-
-.mobile-menu ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.mobile-menu li {
-  margin: 15px 0;
-}
-
-.mobile-menu a {
-  color: var(--color-text2);
-  text-decoration: none;
-  font-size: 1.1rem;
-}
 
 /* Tablets */
 @media (max-width: 1024px) {

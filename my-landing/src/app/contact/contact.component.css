@@ -243,15 +243,6 @@
   }
 }
 
-/* ── FOOTER ──────────────────────────────────────── */
-.footer {
-  background: var(--color-main);
-  padding: 30px 20px;
-  text-align: center;
-  color: var(--color-text2);
-  font-size: 0.9rem;
-}
-
 /* ── RESPONSIVE ──────────────────────────────────── */
 @media (max-width: 768px) {
   .contact-container {

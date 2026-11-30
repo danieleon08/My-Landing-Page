@@ -51,8 +51,6 @@ app.post('/api/chat', async (req, res) => {
             assistant_id: process.env.ASSISTANT_ID,
         });
 
-        console.log("Ejecucion creada: ", myAssistant, "Status inicial: ", myAssistant.status);
-
         //Esperar a que la ejecucion termine
 
         let runStatus = myAssistant.status;
@@ -61,11 +59,9 @@ app.post('/api/chat', async (req, res) => {
 
         while (runStatus !== 'completed' && attempt < maxAttempts) {
             await new Promise((resolve) => setTimeout(resolve, 1000));
-            console.log('DEBUG: calling retrieve with threadId:', threadId, 'runId:', myAssistant.id);
             const run = await client.beta.threads.runs.retrieve(myAssistant.id, { thread_id: threadId });
             runStatus = run.status;
             attempt++;
-            console.log("Intento" + attempt + "Status: " + runStatus);
         }
 
         if (runStatus !== 'completed') {
@@ -75,17 +71,12 @@ app.post('/api/chat', async (req, res) => {
         //Sacar los mensajes del thread
         const messages = await client.beta.threads.messages.list(threadId);
 
-        console.log("Total de mensajes: ", messages.data.length);
-
         //Filtra los mensajes para obtener solo los del asistente
         const assistantMessages = messages.data.filter(message => message.role === 'assistant');
-
-        console.log("Mensajes del asistente: ", assistantMessages);
 
 
         //Envia la respuesta al cliente
         const reply = assistantMessages.sort((a, b) => b.created_at - a.created_at)[0].content[0].text.value;
-        console.log("Respuesta del asistente: ", reply);
 
         return res.json({ answer: reply });
 

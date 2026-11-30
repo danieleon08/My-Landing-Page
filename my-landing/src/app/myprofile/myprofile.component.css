@@ -90,42 +90,11 @@
   }
 }
 
-/* ⬇️ Flecha de scroll (opcional, si usas una) */
-.scroll-indicator {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: bounce 2s infinite;
-  z-index: 3;
-}
-
-.scroll-arrow {
-  width: 30px;
-  height: 30px;
-  border: 3px solid var(--color-main2);
-  border-top: none;
-  border-left: none;
-  transform: rotate(45deg);
-}
-
 /* 🔁 Animaciones secundarias */
 @keyframes fadeInUp {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes bounce {
-
-  0%,
-  100% {
-    transform: translateX(-50%) translateY(0);
-  }
-
-  50% {
-    transform: translateX(-50%) translateY(-10px);
   }
 }
 

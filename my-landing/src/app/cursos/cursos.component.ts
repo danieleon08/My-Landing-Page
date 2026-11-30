@@ -124,8 +124,6 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
   currentTranslate = 0; // px translate for the track
 
   // Variables para swipe
-  private touchStartX = 0;
-  private touchEndX = 0;
   private isTransitioning = false;
   private isDragging = false;
   private dragStartX = 0;
@@ -282,7 +280,6 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
     if (!this.carouselRef) return;
     this.isDragging = true;
     this.wasDragged = false;
-    this.touchStartX = clientX;
     this.dragStartX = clientX;
     // use the current translate as starting point (keeps consistent with currentTransform)
     this.startTranslatePx = this.currentTranslate;
@@ -343,8 +340,6 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
     this.updateTranslate(true);
 
     // reset drag deltas
-    this.touchStartX = 0;
-    this.touchEndX = 0;
     this.dragDeltaX = 0;
     // mantener wasDragged hasta después del posible click sintético, luego limpiar
     if (this.wasDragged) {
@@ -433,19 +428,6 @@ export class CursosComponent implements OnInit, OnDestroy, AfterViewInit {
 
     // allow next navigation
     this.isTransitioning = false;
-  }
-
-  private disableTransitionTemporarily(): void {
-    // when we need to jump without animation, temporarily remove transition on track
-    if (!this.trackRef) return;
-    const track = this.trackRef.nativeElement;
-    track.style.transition = 'none';
-    // force reflow
-    void track.offsetWidth;
-    // restore transition after a short delay (match CSS transition time)
-    setTimeout(() => {
-      track.style.transition = '';
-    }, 50);
   }
 
   private updateTranslate(animate = true): void {
