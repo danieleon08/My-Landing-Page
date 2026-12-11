@@ -1,0 +1,194 @@
+.aviso-bono {
+  --ab-marino: #0b0e38;
+  --ab-dorado: #d9a750;
+  --ab-dorado-rgb: 217, 167, 80;
+  --ab-seda-rgb: 58, 78, 182;
+  --ab-lavanda: #a8add4;
+  --ab-crema: #f3efe6;
+  --ab-fuente-titulo: 'Oswald', 'Arial Narrow', sans-serif;
+  --ab-fuente-texto: 'Montserrat', system-ui, sans-serif;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(120% 90% at 65% 45%, #131a55 0%, var(--ab-marino) 55%, #080a29 100%);
+  color: var(--ab-lavanda);
+  font-family: var(--ab-fuente-texto);
+}
+
+/* ---------- Fondo de seda ---------- */
+
+.aviso-bono__fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Pliegues diagonales difuminados, como la tela del sitio */
+.aviso-bono__seda {
+  position: absolute;
+  inset: -35%;
+  background:
+    repeating-linear-gradient(118deg, transparent 0 110px, rgba(var(--ab-seda-rgb), 0.12) 160px, transparent 220px),
+    radial-gradient(36% 6% at 30% 24%, rgba(78, 100, 210, 0.55), transparent 70%),
+    radial-gradient(44% 7% at 62% 40%, rgba(var(--ab-seda-rgb), 0.5), transparent 70%),
+    radial-gradient(40% 5% at 38% 58%, rgba(78, 100, 210, 0.42), transparent 70%),
+    radial-gradient(48% 8% at 70% 76%, rgba(var(--ab-seda-rgb), 0.45), transparent 70%),
+    radial-gradient(30% 5% at 22% 86%, rgba(78, 100, 210, 0.35), transparent 70%);
+  filter: blur(22px);
+  transform: rotate(-28deg);
+  animation: aviso-bono-seda 28s ease-in-out infinite alternate;
+}
+
+/* Viñeta para oscurecer los bordes */
+.aviso-bono__fondo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(110% 80% at 50% 45%, transparent 45%, rgba(6, 8, 32, 0.75) 100%);
+}
+
+.aviso-bono__particula {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ab-dorado);
+  opacity: 0.7;
+  box-shadow: 0 0 6px rgba(var(--ab-dorado-rgb), 0.6);
+}
+
+.aviso-bono__particula--1 { top: 18%; left: 66%; }
+.aviso-bono__particula--2 { top: 61%; left: 6%; }
+.aviso-bono__particula--3 { top: 34%; left: 11%; width: 2px; height: 2px; opacity: 0.5; }
+.aviso-bono__particula--4 { top: 88%; left: 88%; width: 2px; height: 2px; opacity: 0.5; }
+
+/* ---------- Cabecera ---------- */
+
+.aviso-bono__cabecera {
+  display: flex;
+  align-items: center;
+  padding: 22px clamp(20px, 5vw, 48px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(8, 10, 41, 0.35);
+}
+
+.aviso-bono__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.aviso-bono__logo {
+  display: block;
+  width: 28px;
+  height: 40px;
+}
+
+.aviso-bono__marca-texto {
+  color: #ffffff;
+  font-family: var(--ab-fuente-titulo);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- Hero ---------- */
+
+.aviso-bono__hero {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(48px, 10vh, 120px) clamp(20px, 8vw, 120px);
+}
+
+.aviso-bono__titulo {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--ab-fuente-titulo);
+  font-size: clamp(2.75rem, 9vw, 6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.aviso-bono__titulo-linea {
+  display: block;
+}
+
+.aviso-bono__titulo-linea--dorado {
+  color: var(--ab-dorado);
+  text-shadow: 0 0 36px rgba(var(--ab-dorado-rgb), 0.35);
+}
+
+.aviso-bono__bajada {
+  margin: 28px 0 0;
+  font-size: clamp(0.75rem, 2.6vw, 0.875rem);
+  font-weight: 500;
+  letter-spacing: clamp(0.14em, 0.6vw, 0.24em);
+  text-transform: uppercase;
+}
+
+.aviso-bono__abrir {
+  min-height: 56px;
+  margin-top: 40px;
+  padding: 14px 40px;
+  border: 1.5px solid var(--ab-dorado);
+  border-radius: 999px;
+  background: rgba(8, 10, 41, 0.65);
+  color: var(--ab-crema);
+  font-family: var(--ab-fuente-titulo);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.aviso-bono__abrir:hover {
+  transform: translateY(-2px);
+  background: rgba(var(--ab-dorado-rgb), 0.1);
+  box-shadow: 0 0 0 4px rgba(var(--ab-dorado-rgb), 0.08);
+}
+
+.aviso-bono__abrir:focus-visible {
+  outline: 2px solid #e8c078;
+  outline-offset: 3px;
+}
+
+@keyframes aviso-bono-seda {
+  from {
+    transform: rotate(-28deg) translate3d(-2%, 0, 0);
+  }
+  to {
+    transform: rotate(-28deg) translate3d(2%, 1.5%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-bono__seda {
+    animation: none;
+  }
+
+  .aviso-bono__abrir {
+    transition: none;
+  }
+
+  .aviso-bono__abrir:hover {
+    transform: none;
+  }
+}

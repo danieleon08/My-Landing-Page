@@ -1,5 +1,6 @@
 import { Component, ElementRef, HostListener, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { NavigationCancel, NavigationEnd, NavigationError, Router } from '@angular/router';
+import { Subscription, filter } from 'rxjs';
 import { SidebarService } from './sidebar.service';
 
 /** Duración y curva del desplazamiento del contenido (las mismas que antes). */
@@ -19,12 +20,26 @@ export class AppComponent implements OnInit, OnDestroy {
 
   @ViewChild('content', { static: true }) private contentRef!: ElementRef<HTMLElement>;
 
+  /**
+   * Muestra el marco del sitio (header, pestaña lateral, footer). Se activa al
+   * resolver la primera navegación y se oculta en rutas con `data.soloContenido`
+   * (p. ej. /aviso-bono), para no mostrarlo ni un instante en esas páginas.
+   */
+  mostrarMarco: boolean = false;
+
   private sidebarSub?: Subscription;
+  private routerSub?: Subscription;
   private shiftAnimation?: Animation;
 
-  constructor(private sidebarService: SidebarService) {}
+  constructor(private sidebarService: SidebarService, private router: Router) {}
 
   ngOnInit() {
+    this.routerSub = this.router.events
+      .pipe(filter(e => e instanceof NavigationEnd || e instanceof NavigationCancel || e instanceof NavigationError))
+      .subscribe(() => {
+        this.mostrarMarco = !this.esRutaSoloContenido();
+      });
+
     // El componente Aboutme es el dueño del efecto dinámico: cuando el
     // sidebar lateral entra/sale, hacemos fade del header superior y empujamos
     // el contenido a la derecha.
@@ -36,7 +51,16 @@ export class AppComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.sidebarSub?.unsubscribe();
+    this.routerSub?.unsubscribe();
     this.shiftAnimation?.cancel();
+  }
+
+  private esRutaSoloContenido(): boolean {
+    let ruta = this.router.routerState.snapshot.root;
+    while (ruta.firstChild) {
+      ruta = ruta.firstChild;
+    }
+    return ruta.data['soloContenido'] === true;
   }
 
   /**

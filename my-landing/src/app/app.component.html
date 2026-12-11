@@ -1,12 +1,12 @@
 <div class="layout">
   <!-- Header superior -->
-  <app-header-top *ngIf="showTopHeader" [class.fade-out]="!showTopHeader"></app-header-top>
+  <app-header-top *ngIf="mostrarMarco && showTopHeader" [class.fade-out]="!showTopHeader"></app-header-top>
 
   <!-- El sidebar lateral de escritorio (efecto slide-in) ahora se gestiona
        dentro del componente Aboutme. -->
 
   <!-- 📱 Pestaña lateral en móviles -->
-  <div *ngIf="isMobile" class="sidebar-tab" (click)="toggleSidebar()" role="button"
+  <div *ngIf="mostrarMarco && isMobile" class="sidebar-tab" (click)="toggleSidebar()" role="button"
     aria-label="Ver mi información personal" title="Mi perfil">
     <i class="fas fa-user-circle"></i>
   </div>
@@ -19,6 +19,6 @@
 
   <main #content class="content" [class.with-sidebar]="layoutConSidebar">
     <router-outlet></router-outlet>
-    <app-footer></app-footer>
+    <app-footer *ngIf="mostrarMarco"></app-footer>
   </main>
 </div>

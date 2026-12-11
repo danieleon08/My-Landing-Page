@@ -1,0 +1,36 @@
+<div class="aviso-bono">
+  <!-- Fondo de seda y partículas doradas (decorativo) -->
+  <div class="aviso-bono__fondo" aria-hidden="true">
+    <span class="aviso-bono__seda"></span>
+    <span class="aviso-bono__particula aviso-bono__particula--1"></span>
+    <span class="aviso-bono__particula aviso-bono__particula--2"></span>
+    <span class="aviso-bono__particula aviso-bono__particula--3"></span>
+    <span class="aviso-bono__particula aviso-bono__particula--4"></span>
+  </div>
+
+  <header class="aviso-bono__cabecera">
+    <span class="aviso-bono__marca">
+      <img class="aviso-bono__logo" src="assets/images/LogoBlanco.svg" alt="" width="28" height="40" />
+      <span class="aviso-bono__marca-texto">PockSite</span>
+    </span>
+  </header>
+
+  <section class="aviso-bono__hero">
+    <h1 class="aviso-bono__titulo">
+      <span class="aviso-bono__titulo-linea">Tu web profesional</span>
+      <span class="aviso-bono__titulo-linea aviso-bono__titulo-linea--dorado">te está esperando.</span>
+    </h1>
+
+    <p class="aviso-bono__bajada">Bono de regalo · PockWeb Lite</p>
+
+    <button #botonAbrir type="button" class="aviso-bono__abrir" (click)="abrirBono()">
+      Ver mi bono de regalo
+    </button>
+  </section>
+
+  <app-bono-pockweb-lite
+    *ngIf="bonoAbierto"
+    modo="modal"
+    (cerrado)="cerrarBono()"
+  ></app-bono-pockweb-lite>
+</div>
